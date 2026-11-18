@@ -1,0 +1,40 @@
+# Proprietaires par zone. Une PR touchant plusieurs zones demande plusieurs revues.
+*                                   @amjad-chraibi @meryem-yousfi
+
+# Administration, configuration, integration
+/pom.xml                            @amjad-chraibi
+/.github/                           @amjad-chraibi
+/src/main/java/ma/dentalsoft/config/ @amjad-chraibi
+/src/main/java/ma/dentalsoft/domain/Utilisateur.java @amjad-chraibi
+/src/main/java/ma/dentalsoft/domain/Role.java        @amjad-chraibi
+/src/main/java/ma/dentalsoft/domain/Session.java     @amjad-chraibi
+/src/main/java/ma/dentalsoft/service/api/AuthService.java       @amjad-chraibi
+/src/main/java/ma/dentalsoft/service/impl/AuthServiceImpl.java  @amjad-chraibi
+
+# Patients, dossier et SQL
+/src/main/java/ma/dentalsoft/domain/Patient.java               @omar-mataoui
+/src/main/java/ma/dentalsoft/repository/api/PatientRepo.java    @omar-mataoui
+/src/main/java/ma/dentalsoft/repository/mySql/                  @omar-mataoui
+/src/main/resources/db/                                        @omar-mataoui
+
+# Agenda, RDV, consultations
+/src/main/java/ma/dentalsoft/domain/Rdv.java                    @yassine-taimi
+/src/main/java/ma/dentalsoft/domain/Consultation.java           @yassine-taimi
+/src/main/java/ma/dentalsoft/service/impl/ConsultationServiceImpl.java @yassine-taimi
+
+# Facturation, paiements, caisse
+/src/main/java/ma/dentalsoft/domain/Facture.java                @sami-zinbi
+/src/main/java/ma/dentalsoft/domain/Paiement.java               @sami-zinbi
+/src/main/java/ma/dentalsoft/service/impl/FacturationServiceImpl.java @sami-zinbi
+
+# Referentiels, documents, Swing
+/src/main/java/ma/dentalsoft/ui/                               @ali-oakil
+/src/main/java/ma/dentalsoft/domain/Acte.java                   @ali-oakil
+/src/main/java/ma/dentalsoft/domain/Ordonnance.java             @ali-oakil
+/src/main/java/ma/dentalsoft/domain/Certificat.java             @ali-oakil
+
+# Tests, documentation, CI
+/src/test/                   @meryem-yousfi
+/docs/                       @meryem-yousfi
+/README.md                   @meryem-yousfi
+/.github/workflows/           @meryem-yousfi
