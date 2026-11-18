@@ -85,8 +85,8 @@ git pull origin main
 # 2. Créer sa branche
 git switch -c feature/yt-agenda-rdv
 
-# 3. Modifier, puis vérifier
-mvn test
+# 3. Modifier, puis vérifier (aucun Maven installé requis)
+.\mvnw.cmd -B test
 
 # 4. Enregistrer
 git add .
@@ -106,6 +106,7 @@ Ensuite : ouvrir la **Pull Request** sur GitHub vers `main`, remplir le modèle,
 - **Settings > Version Control > Directory Mappings** : dossier projet = Git root.
 - **Settings > Editor > File Encodings** : UTF-8 partout, **sans BOM**.
 - **Maven tool window** : `Reload All Maven Projects` après modification du `pom.xml`.
+- **Maven Wrapper** : le projet contient `mvnw`, `mvnw.cmd` et `.mvn/wrapper/maven-wrapper.properties` (Maven 3.9.16). IntelliJ les détecte automatiquement ; sinon, dans **Settings > Build Tools > Maven**, mettre *Maven home path* sur le wrapper. En ligne de commande : `.\mvnw.cmd -B test` sous Windows, `./mvnw -B test` sous Linux/macOS.
 - **Git tool window** : `Commit`, `Push`, `Update Project`, `Merge`, `Resolve Conflicts`.
 - **Settings > Build Tools > Maven > Runner** : cocher *Delegate IDE build/run actions to Maven* si souhaité.
 - Pour lancer l'application : Run Configuration → **Application** → main class `ma.dentalsoft.DentalSoftApplication`.
@@ -117,7 +118,7 @@ Ensuite : ouvrir la **Pull Request** sur GitHub vers `main`, remplir le modèle,
 1. `git pull origin main` affiche `CONFLICT (content)`.
 2. IntelliJ : **Git > Resolve Conflicts** → accepter les deux côtés puis arbitrer manuellement.
 3. Respecter l'architecture : si le conflit porte sur un service, c'est le responsable du module concerné qui tranche avec le relecteur.
-4. Relancer `mvn test`.
+4. Relancer `.\mvnw.cmd -B test`.
 5. `git add <fichiers résolus>` puis `git commit`.
 
 ⚠️ Ne jamais faire `git push --force` sur `main`. Sur une branche personnelle, le force-push reste déconseillé ; utiliser `--force-with-lease` si vraiment nécessaire.
@@ -148,7 +149,7 @@ Le fichier `.github/workflows/ci.yml` :
 
 - se déclenche sur `push` et `pull_request` vers `main` ;
 - installe JDK 17 (Temurin) avec cache Maven ;
-- exécute `mvn -B test` ;
+- exécute `./mvnw -B test` via le Maven Wrapper, donc **aucune installation de Maven n'est requise** sur les postes ni sur la CI ;
 - ne nécessite **aucun MySQL** car les tests utilisent le repository mémoire.
 
 Si la CI est rouge : ne pas fusionner. Lire l'onglet **Actions**, corriger sur la branche, repousser : la PR se met à jour automatiquement.

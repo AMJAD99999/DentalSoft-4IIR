@@ -6,3 +6,7 @@
 *.yml text eol=lf
 *.properties text eol=lf
 *.sql text eol=lf
+
+# Maven Wrapper: script shell en LF, script batch en CRLF
+mvnw text eol=lf
+mvnw.cmd text eol=crlf

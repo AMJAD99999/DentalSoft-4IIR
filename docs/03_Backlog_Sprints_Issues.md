@@ -154,7 +154,7 @@ JDK 17 / MySQL 8.4 / mode memory pour la reproduction.
 Implémente #T14 (US-07).
 
 **Vérifications**
-- [ ] `mvn test` vert
+- [ ] `./mvnw -B test` vert (Windows : `.\mvnw.cmd -B test`)
 - [ ] Critères d'acceptation rejoués par le relecteur
 - [ ] Scripts SQL et documentation mis à jour si nécessaire
 - [ ] Aucun secret ni donnée réelle ajouté
