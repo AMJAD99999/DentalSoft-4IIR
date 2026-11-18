@@ -22,13 +22,21 @@ Les tests servent à produire une **preuve** pour chaque critère d'acceptation.
 | `PatientServiceTest` | Tri par nom insensible à la casse ; création + récupération via le service. |
 | `PasswordHasherTest` | Hachage PBKDF2 : bon mot de passe accepté, mauvais et hash malformé refusés. |
 
-Exécution locale :
+Exécution locale avec le **Maven Wrapper inclus** (aucun Maven installé requis) :
 
 ```powershell
-mvn test
+# Windows
+.\mvnw.cmd -B test
 ```
 
-Sans Maven, avec le JDK d'IntelliJ :
+```bash
+# Linux / macOS
+./mvnw -B test
+```
+
+Le wrapper télécharge Maven 3.9.16 au premier appel, puis exécute les tests avec les dépendances déclarées dans `pom.xml`. La CI GitHub utilise la même commande.
+
+Vérification manuelle de secours avec le JDK d'IntelliJ (sans Maven) :
 
 ```powershell
 & "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\jbr\bin\java.exe" -cp "<deps>;out;out-test" org.junit.runner.JUnitCore ma.dentalsoft.AppTest ma.dentalsoft.PatientMemoryRepoTest ma.dentalsoft.PatientServiceTest ma.dentalsoft.PasswordHasherTest
@@ -105,7 +113,7 @@ Consigner : poste (CPU, RAM), version JDK/MySQL, index utilisés, durées brute/
 Checklist à faire valider par un membre n'ayant pas écrit le module :
 
 - [ ] JDK et Maven installés aux versions documentées.
-- [ ] `mvn test` vert dès le clone.
+- [ ] `./mvnw -B test` vert dès le clone (Windows : `.\mvnw.cmd -B test`).
 - [ ] `application-local.properties.example` copié et adapté sans BOM.
 - [ ] `schema.sql` et `seed.sql` exécutés sur une base vide.
 - [ ] `DentalSoftApplication` lance la fenêtre de connexion.

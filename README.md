@@ -30,7 +30,7 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 ## 2. Prérequis
 
 - JDK 17 ou supérieur
-- Maven 3.9+ (ou Maven intégré d'IntelliJ)
+- **Aucune installation de Maven n'est nécessaire** : le projet fournit le Maven Wrapper (Maven 3.9.16 téléchargé automatiquement au premier lancement). Maven intégré d'IntelliJ fonctionne aussi.
 - MySQL 8.0+ uniquement pour le mode `mysql`
 - IntelliJ IDEA (dernière version)
 - Git + compte GitHub
@@ -80,7 +80,25 @@ Une migration optionnelle est commentée en fin de fichier si la table existait 
 | `ma.dentalsoft.DentalSoftApplication` | Interface Swing (à utiliser pour la démonstration) |
 | `ma.dentalsoft.ConsoleApp` | Menu console de diagnostic rapide |
 
-### 3.5 Comptes fictifs de démonstration
+### 3.5 Construire et tester avec Maven (Wrapper inclus)
+
+Le dépôt contient `mvnw`, `mvnw.cmd` et `.mvn/wrapper/maven-wrapper.properties`. Ils garantissent à toute l'équipe et à la CI la **même version de Maven**, sans installation locale.
+
+```powershell
+# Windows (PowerShell)
+.\mvnw.cmd -B clean test
+```
+
+```bash
+# Linux / macOS
+./mvnw -B clean test
+```
+
+Au premier appel, le script télécharge Maven 3.9.16 dans `~/.m2/wrapper/dists`, puis utilise ce Maven pour résoudre les dépendances et exécuter les 9 tests JUnit. Résultat attendu : `BUILD SUCCESS`.
+
+Dans IntelliJ : **Maven tool window > Reload All Maven Projects**. Le wrapper peut aussi être sélectionné dans **Settings > Build Tools > Maven > Maven home path** si vous préférez qu'IntelliJ l'utilise.
+
+### 3.6 Comptes fictifs de démonstration
 
 | Identifiant | Mot de passe | Rôles |
 |---|---|---|
@@ -95,6 +113,10 @@ Les mots de passe sont stockés sous forme d'empreintes PBKDF2 générées au d�
 ## 4. Structure du code
 
 ```text
+.mvn/wrapper/maven-wrapper.properties   Version Maven 3.9.16 utilisee par le wrapper
+mvnw                                   Script Maven pour Linux/macOS
+mvnw.cmd                               Script Maven pour Windows
+pom.xml                                Dependances et configuration de build
 src/main/java/ma/dentalsoft
 ├── DentalSoftApplication.java   Point d'entrée Swing
 ├── ConsoleApp.java              Mode diagnostic console

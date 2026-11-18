@@ -10,7 +10,7 @@ Implémente #<numéro> (US-<numéro>, tâche T<numéro>).
 
 ## Vérifications
 
-- [ ] `mvn test` vert en local
+- [ ] `./mvnw -B test` vert en local (Windows : `.\mvnw.cmd -B test`)
 - [ ] Critères d'acceptation rejoués par le relecteur
 - [ ] Droits et cas d'erreur vérifiés (BNF-01)
 - [ ] Scripts SQL mis à jour si nécessaire

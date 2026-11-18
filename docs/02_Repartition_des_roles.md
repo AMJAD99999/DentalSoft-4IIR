@@ -23,7 +23,7 @@
 
 **Besoins :** BF-01 à BF-07, BNF-01, BNF-02.  
 **Livrables :** dépôt GitHub créé et protégé ; `CODEOWNERS` ; CI verte ; `ApplicationContext` et `AppConfig` ; comptes fictifs hachés ; service d'authentification et contrôle des droits ; scénario « refus d'une action non autorisée ».  
-**Preuve attendue :** connexion valide, refus générique d'un mauvais mot de passe, session déconnectée qui ne peut plus appeler un service, `mvn test` vert sur la PR.  
+**Preuve attendue :** connexion valide, refus générique d'un mauvais mot de passe, session déconnectée qui ne peut plus appeler un service, `./mvnw -B test` vert sur la PR.  
 **Dépend de :** rien (il fournit la configuration commune).  
 **Relecteurs possibles :** M2, M6.
 

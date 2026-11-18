@@ -82,7 +82,7 @@ Les douze points à valider sont consignés dans `docs/08_Decisions_a_valider_PV
 |---|---|---|
 | Java | 17 | Compatibilité JDK 17+, `switch` expression, `record`, `var` |
 | Swing | JDK standard | Interface de bureau exigée, sans dépendance externe |
-| Maven | 3.9+ | Gestion explicite des dépendances |
+| Maven | 3.9.16 via Maven Wrapper | Gestion explicite des dépendances ; wrapper fourni (`mvnw`, `mvnw.cmd`) pour garantir la même version sur tous les postes et la CI, sans installation locale |
 | MySQL | 8.0+ | SGBD relationnel exigé, contraintes `CHECK`, InnoDB |
 | MySQL Connector/J | 8.4.0 | Pilote JDBC officiel |
 | JUnit | 4.13.2 | Tests unitaires simples et stables |
