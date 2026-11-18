@@ -32,7 +32,8 @@ git push -u origin main
    - Dismiss stale approvals ;
    - Do not allow bypassing.
 5. **Settings > Collaborators** : ajouter les cinq autres membres en *Write*.
-6. Vérifier que `.github/workflows/ci.yml` apparaît dans l'onglet **Actions** et que le premier run est vert.
+6. Dans `.github/CODEOWNERS`, **remplacer les pseudonymes d'exemple** (`@amjad-chraibi`, `@omar-mataoui`, …) par les vrais identifiants GitHub des membres, sinon les revues automatiques ne fonctionneront pas.
+7. Vérifier que `.github/workflows/ci.yml` apparaît dans l'onglet **Actions** et que le premier run est vert.
 
 ---
 
