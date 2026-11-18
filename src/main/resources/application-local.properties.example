@@ -1,0 +1,10 @@
+# Copier CE fichier vers application-local.properties (non versionne), puis adapter.
+# Ne jamais commiter le mot de passe reel dans application.properties.
+
+# Pour tester sans MySQL :
+# repository.mode=memory
+
+# Pour travailler avec votre MySQL local :
+# repository.mode=mysql
+# dataSource.user=root
+# dataSource.pass=VotreMotDePasseLocal
