@@ -10,6 +10,7 @@ import java.util.Properties;
 import ma.dentalsoft.repository.api.PatientRepo;
 import ma.dentalsoft.repository.api.UserRepository;
 import ma.dentalsoft.service.api.AuthService;
+import ma.dentalsoft.service.api.AuthorizationService;
 import ma.dentalsoft.service.api.PatientService;
 import ma.dentalsoft.ui.controllers.api.PatientController;
 
@@ -45,12 +46,16 @@ public final class ApplicationContext {
             AuthService authService = createBean(
                     properties, "service.authService", AuthService.class,
                     UserRepository.class, userRepository);
+            AuthorizationService authorizationService = createBean(
+                    properties, "service.authorizationService", AuthorizationService.class,
+                    AuthService.class, authService);
 
             beansByClass.put(PatientRepo.class, patientRepo);
             beansByClass.put(UserRepository.class, userRepository);
             beansByClass.put(PatientService.class, patientService);
             beansByClass.put(PatientController.class, patientController);
             beansByClass.put(AuthService.class, authService);
+            beansByClass.put(AuthorizationService.class, authorizationService);
 
             if (connection != null) {
                 beansByClass.put(Connection.class, connection);
@@ -58,7 +63,7 @@ public final class ApplicationContext {
             }
 
             System.out.printf(
-                    "[OK] Contexte IoC initialise (mode=%s) : Repository, Service, Controller, Auth.%n",
+                    "[OK] Contexte IoC initialise (mode=%s) : Repository, Service, Controller, Auth, Authorization.%n",
                     mode);
         } catch (Exception e) {
             closeConnection();

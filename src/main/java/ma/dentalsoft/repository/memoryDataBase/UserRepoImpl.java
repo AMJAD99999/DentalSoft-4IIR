@@ -22,9 +22,8 @@ public class UserRepoImpl implements UserRepository {
     public UserRepoImpl() {
         add(1L, "admin", "Admin", "Principal", "admin123", Set.of(Role.ADMINISTRATEUR));
         add(2L, "secretaire", "Secretaire", "Demo", "sec123", Set.of(Role.SECRETAIRE));
-        // RG-02 : le medecin herite des droits administratifs/securitaires de la secretaire.
-        add(3L, "medecin", "Medecin", "Demo", "med123",
-                Set.of(Role.MEDECIN, Role.SECRETAIRE));
+        // RG-02 n'est pas dupliquee ici : elle est calculee dans Session.
+        add(3L, "medecin", "Medecin", "Demo", "med123", Set.of(Role.MEDECIN));
     }
 
     private void add(Long id, String login, String nom, String prenom,
