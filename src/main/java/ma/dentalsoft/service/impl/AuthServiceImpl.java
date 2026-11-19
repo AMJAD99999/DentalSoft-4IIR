@@ -10,7 +10,7 @@ import ma.dentalsoft.shared.PasswordHasher;
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
-    private Session currentSession;
+    private volatile Session currentSession;
 
     public AuthServiceImpl(UserRepository userRepository) {
         this.userRepository = userRepository;
