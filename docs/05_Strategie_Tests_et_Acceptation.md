@@ -24,6 +24,7 @@ Les tests servent à produire une **preuve** pour chaque critère d'acceptation.
 | `AuthorizationServiceTest` | Session obligatoire, refus secrétaire sur action clinique, RG-02 médecin ⊇ secrétaire, admin ≠ médecin (BNF-01, RG-02/03). |
 | `UserServiceTest` | Unicité du login (casse ignorée), mot de passe haché, dernier admin protégé, attribution des rôles, profil, refus sans session (BF-03 à BF-06, RG-03). |
 | `SeedSqlTest` | Les trois hachages du `seed.sql` sont vérifiables avec `PasswordHasher` (BNF-02). |
+| `AccountTableModelTest` | Modèle de tableau des comptes (headless) : colonnes, libellés d'état, aucune règle métier dans la vue. |
 | `PasswordHasherTest` | Hachage PBKDF2 : bon mot de passe accepté, mauvais et hash malformé refusés. |
 
 Exécution locale avec le **Maven Wrapper inclus** (aucun Maven installé requis) :
@@ -43,10 +44,10 @@ Le wrapper télécharge Maven 3.9.16 au premier appel, puis exécute les tests a
 Vérification manuelle de secours avec le JDK d'IntelliJ (sans Maven) :
 
 ```powershell
-& "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\jbr\bin\java.exe" -cp "<deps>;out;out-test" org.junit.runner.JUnitCore ma.dentalsoft.AppTest ma.dentalsoft.AuthServiceTest ma.dentalsoft.AuthorizationServiceTest ma.dentalsoft.PatientMemoryRepoTest ma.dentalsoft.PatientServiceTest ma.dentalsoft.SeedSqlTest ma.dentalsoft.UserServiceTest ma.dentalsoft.PasswordHasherTest
+& "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\jbr\bin\java.exe" -cp "<deps>;out;out-test" org.junit.runner.JUnitCore ma.dentalsoft.AccountTableModelTest ma.dentalsoft.AppTest ma.dentalsoft.AuthServiceTest ma.dentalsoft.AuthorizationServiceTest ma.dentalsoft.PatientMemoryRepoTest ma.dentalsoft.PatientServiceTest ma.dentalsoft.SeedSqlTest ma.dentalsoft.UserServiceTest ma.dentalsoft.PasswordHasherTest
 ```
 
-Résultat obtenu le 19 novembre 2026 : **28 tests verts** (`BUILD SUCCESS`).
+Résultat obtenu le 19 novembre 2026 : **29 tests verts** (`BUILD SUCCESS`).
 
 ---
 
