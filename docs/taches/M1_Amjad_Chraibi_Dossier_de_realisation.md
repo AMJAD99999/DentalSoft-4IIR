@@ -2,7 +2,7 @@
 
 **Module :** Architecture Maven, connexion, rôles et comptes · **Équipe :** DentalSoft 4IIR — EMSI Rabat  
 **Source d'autorité :** dossier de spécification V2.0, chapitre 4 (M1), annexes A/B/C, backlog T01–T04, SB-01–SB-02.  
-**Branche de travail :** `feature/ac-auth-autorisation` · **État au 19/11/2026 :** P0 terminé, P1 à réaliser.
+**Branche de travail :** `feature/ac-auth-autorisation` · **État au 19/11/2026 :** P0 **et** P1 (métier/DAO) terminés — **28 tests verts**. Restent les écrans Swing et T23 (S4).
 
 ---
 
@@ -31,6 +31,7 @@
 | `81b6ba5` | Preuve de contribution dans `docs/02` | Ligne de tableau à mon nom |
 | `bc5e2ca` | Répartition officielle des 6 rôles selon le PDF | `docs/02` + 6 fiches |
 | `8102bfb` | Versions PDF de la répartition et des fiches | `docs/pdf/` |
+| `b3a655a` | Tables de sécurité, DAO memoire/JDBC, `UserService`, 10 nouveaux tests | **28 tests verts**, démarrage IoC `memory` avec le bean `User` |
 
 **État technique actuel :** `Tests run: 18, Failures: 0, Errors: 0, Skipped: 0` — `BUILD SUCCESS`.  
 **Contexte IoC :** `[OK] Contexte IoC initialise (mode=memory) : Repository, Service, Controller, Auth, Authorization.`  
@@ -45,7 +46,9 @@
 
 ---
 
-## 4. Travail restant — lot P1 (à faire maintenant)
+## 4. Lot P1 — réalisation (terminé le 19/11/2026, commit `b3a655a`)
+
+✅ P1.1 à P1.4 et P1.7 sont livrés et prouvés par 10 tests. P1.5/P1.6 (Swing) et P1.8 (S4) restent à faire.
 
 | ID | Tâche | Fichiers concernés | Critère à prouver | Relecteur |
 |---|---|---|---|---|
@@ -164,7 +167,7 @@ Le message attendu reste :
 ## 11. Plan de soutenance — 2 minutes
 
 1. **Le choix d'architecture (30 s)** : « J'ai centralisé RG-02 dans `Session` plutôt que de la dupliquer dans les données fictives. Le médecin hérite de la secrétaire par calcul, une seule fois. »
-2. **La preuve (40 s)** : « 18 tests verts via le wrapper Maven, dont un test qui prouve qu'une secrétaire ne peut pas appeler une action clinique et qu'une session fermée lève une exception. Commit `5abc549`. »
+2. **La preuve (40 s)** : « 28 tests verts via le wrapper Maven, dont un test qui prouve qu'une secrétaire ne peut pas appeler une action clinique, qu'une session fermée lève une exception et que le dernier administrateur ne peut pas être désactivé. Commits `5abc549` et `b3a655a`. »
 3. **La sécurité (30 s)** : « Message d'erreur identique pour mauvais mot de passe et login inconnu ; mot de passe haché en PBKDF2 ; configuration locale ignorée par Git. »
 4. **Le travail d'équipe (20 s)** : « J'ai fourni le conteneur IoC et le service d'autorisation utilisés par Omar et Sami ; chaque PR passe par une revue et la CI. »
 
@@ -175,13 +178,13 @@ Le message attendu reste :
 | Tâche | Date | Commit | Tests | Relecteur | État |
 |---|---|---|---|---|---|
 | P0 — auth + droits | 19/11/2026 | `5abc549` | 18/18 | Omar | ✅ fait |
-| P1.1 — repository comptes | | | | Omar | ☐ |
-| P1.2 — UserService | | | | Sami | ☐ |
-| P1.3 — tables SQL | | | | Omar | ☐ |
-| P1.4 — IoC mode | | | | Meryem | ☐ |
+| P1.1 — repository comptes | 19/11/2026 | `b3a655a` | 28/28 | Omar | ✅ fait (à relire) |
+| P1.2 — UserService | 19/11/2026 | `b3a655a` | 28/28 | Sami | ✅ fait (à relire) |
+| P1.3 — tables SQL | 19/11/2026 | `b3a655a` | 28/28 | Omar | ✅ fait (à relire) |
+| P1.4 — IoC mode | 19/11/2026 | `b3a655a` | 28/28 | Meryem | ✅ fait (à relire) |
 | P1.5 — LoginPanel | | | | Sami | ☐ |
 | P1.6 — AccountPanel | | | | Omar | ☐ |
-| P1.7 — tests | | | | Meryem | ☐ |
+| P1.7 — tests | 19/11/2026 | `b3a655a` | 28/28 | Meryem | ✅ fait (à relire) |
 | P1.8 — profil / cabinet (S4) | | | | Meryem | ☐ |
 | GitHub — PR + collaborators | | | | — | ☐ |
 
@@ -190,10 +193,10 @@ Le message attendu reste :
 ## 13. Livrables finaux attendus de ma part
 
 - [ ] Dépôt GitHub avec les deux branches poussées et `main` protégée.
-- [ ] PR fusionnée avec preuve `5abc549` et CI verte.
-- [ ] Comptes fictifs créés via `UserService`, unicité et dernier admin prouvés par des tests.
+- [ ] PR fusionnée avec preuves `5abc549` et `b3a655a` et CI verte.
+- [x] Comptes fictifs créés via `UserService`, unicité et dernier admin prouvés par des tests.
 - [ ] `LoginPanel` et `AccountPanel` fonctionnels et conformes à la charte.
-- [ ] Tables `utilisateur` / `role` / `utilisateur_role` dans `schema.sql` avec seed fictif.
+- [x] Tables `utilisateur` / `role` / `utilisateur_role` dans `schema.sql` avec seed fictif.
 - [ ] `docs/02` et `docs/07` mis à jour avec mes commits et scénarios.
 - [ ] Aucun secret, aucun fichier local, aucune donnée réelle dans le dépôt.
 
