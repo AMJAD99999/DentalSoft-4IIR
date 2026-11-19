@@ -1,40 +1,73 @@
-# Proprietaires par zone. Une PR touchant plusieurs zones demande plusieurs revues.
+# Proprietaires par zone (affectation officielle du dossier V2.0, chapitre 4).
+# Une PR touchant plusieurs zones demande plusieurs revues.
+# NOTE : remplacer les pseudos d'exemple par les vrais comptes GitHub avant le premier push.
 *                                   @amjad-chraibi @meryem-yousfi
 
-# Administration, configuration, integration
+# ---- M1 : Amjad — acces, configuration, integration ----
 /pom.xml                            @amjad-chraibi
-/.github/                           @amjad-chraibi
-/src/main/java/ma/dentalsoft/config/ @amjad-chraibi
-/src/main/java/ma/dentalsoft/domain/Utilisateur.java @amjad-chraibi
-/src/main/java/ma/dentalsoft/domain/Role.java        @amjad-chraibi
-/src/main/java/ma/dentalsoft/domain/Session.java     @amjad-chraibi
-/src/main/java/ma/dentalsoft/service/api/AuthService.java       @amjad-chraibi
-/src/main/java/ma/dentalsoft/service/impl/AuthServiceImpl.java  @amjad-chraibi
+/.mvn/                              @amjad-chraibi
+/mvnw                               @amjad-chraibi
+/mvnw.cmd                           @amjad-chraibi
+/.github/CODEOWNERS                 @amjad-chraibi
+/src/main/java/ma/dentalsoft/config/                          @amjad-chraibi
+/src/main/java/ma/dentalsoft/domain/Utilisateur.java          @amjad-chraibi
+/src/main/java/ma/dentalsoft/domain/Role.java                 @amjad-chraibi
+/src/main/java/ma/dentalsoft/domain/Session.java              @amjad-chraibi
+/src/main/java/ma/dentalsoft/service/api/AuthService.java     @amjad-chraibi
+/src/main/java/ma/dentalsoft/service/api/AuthorizationService.java @amjad-chraibi
+/src/main/java/ma/dentalsoft/service/impl/AuthServiceImpl.java    @amjad-chraibi
+/src/main/java/ma/dentalsoft/service/impl/AuthorizationServiceImpl.java @amjad-chraibi
+/src/main/java/ma/dentalsoft/repository/api/UserRepository.java   @amjad-chraibi
+/src/main/java/ma/dentalsoft/repository/memoryDataBase/UserRepoImpl.java @amjad-chraibi
+/src/main/java/ma/dentalsoft/ui/view/LoginPanel.java          @amjad-chraibi
+/src/main/resources/application.properties                    @amjad-chraibi
 
-# Patients, dossier et SQL
+# ---- M2 : Omar — patients, dossier, SQL ----
 /src/main/java/ma/dentalsoft/domain/Patient.java               @omar-mataoui
-/src/main/java/ma/dentalsoft/repository/api/PatientRepo.java    @omar-mataoui
-/src/main/java/ma/dentalsoft/repository/mySql/                  @omar-mataoui
+/src/main/java/ma/dentalsoft/domain/DossierMedical.java        @omar-mataoui
+/src/main/java/ma/dentalsoft/repository/api/PatientRepo.java   @omar-mataoui
+/src/main/java/ma/dentalsoft/repository/mySql/                 @omar-mataoui
+/src/main/java/ma/dentalsoft/service/impl/PatientServiceImpl.java @omar-mataoui
+/src/main/java/ma/dentalsoft/ui/view/PatientPanel.java         @omar-mataoui
 /src/main/resources/db/                                        @omar-mataoui
 
-# Agenda, RDV, consultations
-/src/main/java/ma/dentalsoft/domain/Rdv.java                    @yassine-taimi
-/src/main/java/ma/dentalsoft/domain/Consultation.java           @yassine-taimi
-/src/main/java/ma/dentalsoft/service/impl/ConsultationServiceImpl.java @yassine-taimi
+# ---- M3 : Yassine — agenda, RDV ----
+/src/main/java/ma/dentalsoft/domain/Rdv.java                   @yassine-taimi
+/src/main/java/ma/dentalsoft/domain/Indisponibilite.java       @yassine-taimi
+/src/main/java/ma/dentalsoft/repository/api/RdvRepo.java       @yassine-taimi
+/src/main/java/ma/dentalsoft/service/impl/RdvServiceImpl.java  @yassine-taimi
+/src/main/java/ma/dentalsoft/ui/view/AgendaPanel.java          @yassine-taimi
 
-# Facturation, paiements, caisse
-/src/main/java/ma/dentalsoft/domain/Facture.java                @sami-zinbi
-/src/main/java/ma/dentalsoft/domain/Paiement.java               @sami-zinbi
-/src/main/java/ma/dentalsoft/service/impl/FacturationServiceImpl.java @sami-zinbi
+# ---- M4 : Sami — consultations, actes, interventions, documents cliniques ----
+/src/main/java/ma/dentalsoft/domain/Consultation.java          @sami-zinbi
+/src/main/java/ma/dentalsoft/domain/Intervention.java          @sami-zinbi
+/src/main/java/ma/dentalsoft/domain/Acte.java                  @sami-zinbi
+/src/main/java/ma/dentalsoft/domain/Medicament.java           @sami-zinbi
+/src/main/java/ma/dentalsoft/domain/Ordonnance.java           @sami-zinbi
+/src/main/java/ma/dentalsoft/domain/Certificat.java           @sami-zinbi
+/src/main/java/ma/dentalsoft/repository/api/ConsultationRepo.java @sami-zinbi
+/src/main/java/ma/dentalsoft/service/impl/ConsultationServiceImpl.java @sami-zinbi
+/src/main/java/ma/dentalsoft/ui/view/DossierPanel.java        @sami-zinbi
 
-# Referentiels, documents, Swing
-/src/main/java/ma/dentalsoft/ui/                               @ali-oakil
-/src/main/java/ma/dentalsoft/domain/Acte.java                   @ali-oakil
-/src/main/java/ma/dentalsoft/domain/Ordonnance.java             @ali-oakil
-/src/main/java/ma/dentalsoft/domain/Certificat.java             @ali-oakil
+# ---- M5 : Ali — factures, paiements, caisse ----
+/src/main/java/ma/dentalsoft/domain/Facture.java               @ali-oakil
+/src/main/java/ma/dentalsoft/domain/Paiement.java              @ali-oakil
+/src/main/java/ma/dentalsoft/repository/api/FactureRepo.java   @ali-oakil
+/src/main/java/ma/dentalsoft/repository/api/PaiementRepo.java  @ali-oakil
+/src/main/java/ma/dentalsoft/service/impl/FacturationServiceImpl.java @ali-oakil
+/src/main/java/ma/dentalsoft/service/impl/CaisseServiceImpl.java @ali-oakil
+/src/main/java/ma/dentalsoft/ui/view/CaissePanel.java          @ali-oakil
 
-# Tests, documentation, CI
-/src/test/                   @meryem-yousfi
-/docs/                       @meryem-yousfi
-/README.md                   @meryem-yousfi
-/.github/workflows/           @meryem-yousfi
+# ---- M6 : Meryem — pilotage, charges, qualite, documentation ----
+/src/main/java/ma/dentalsoft/domain/Charge.java                @meryem-yousfi
+/src/main/java/ma/dentalsoft/domain/Dashboard.java             @meryem-yousfi
+/src/main/java/ma/dentalsoft/repository/api/ChargeRepo.java    @meryem-yousfi
+/src/main/java/ma/dentalsoft/service/impl/DashboardServiceImpl.java @meryem-yousfi
+/src/main/java/ma/dentalsoft/ui/view/DashboardPanel.java       @meryem-yousfi
+/src/test/                                                     @meryem-yousfi
+/docs/                                                         @meryem-yousfi
+/README.md                                                     @meryem-yousfi
+/.github/workflows/                                            @meryem-yousfi
+
+# Composants Swing partages : revue croisee M4 + M6.
+/src/main/java/ma/dentalsoft/ui/shared/                        @sami-zinbi @meryem-yousfi
