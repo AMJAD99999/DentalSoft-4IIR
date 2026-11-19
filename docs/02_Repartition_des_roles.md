@@ -68,7 +68,7 @@ Objectif démontrable de S1 : *un utilisateur autorisé se connecte, crée un pa
 
 | Ticket | Tâche | Responsable | Relecteur | Charge | Définition vérifiable | État réel au 19/11 |
 |---|---|---|---|---|---|---|
-| SB-01 | Initialiser Maven et l'environnement ⚠️ | Amjad | Omar | 4 h | `mvn test`, appli démarre | ✅ fait (wrapper 3.9.16 ; 28 tests au total) |
+| SB-01 | Initialiser Maven et l'environnement ⚠️ | Amjad | Omar | 4 h | `mvn test`, appli démarre | ✅ fait (wrapper 3.9.16 ; 29 tests au total) |
 | SB-02 | Compte utilisateur, login et session | Amjad | Sami | 6 h | connexion / refus prouvés | ✅ fait (commit `5abc549`) |
 | SB-03 | Créer script patient/dossier | Omar | Ali | 4 h | FK et UQ contrôlées | à faire |
 | SB-04 | Service création patient atomique | Omar | Amjad | 6 h | rollback testé | à faire |
@@ -134,7 +134,7 @@ Règle d'or : **l'intégrateur n'est jamais l'auteur unique de la PR qu'il fusio
 
 | Membre | US / tâche | Résultat | Preuve (commit, scénario) | Relecteur | Difficulté résolue |
 |---|---|---|---|---|---|
-| Amjad | US-01 / T01–T04 | IoC configurable + authentification + contrôle des droits centralisé + comptes (tables SQL, DAO dual mode, `UserService`) | `5abc549`, `b3a655a` + `.\mvnw.cmd -B test` : 28 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse |
+| Amjad | US-01 / T01–T04 | IoC configurable + authentification + contrôle des droits centralisé + comptes (tables SQL, DAO dual mode, `UserService`) + écrans Swing (`LoginPanel`, `AccountPanel`, `ProfilPanel`) | `5abc549`, `b3a655a`, `d02aa2c` + `.\mvnw.cmd -B test` : 29 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse ; aucun test de rôle dans la vue |
 | Omar | T05–T07 | … | … | … | … |
 | Yassine | T08–T10, T20 | … | … | … | … |
 | Sami | T11–T13, T19, T21 | … | … | … | … |

@@ -2,7 +2,7 @@
 
 **Source :** dossier V2.0, chapitre 4 (M1) + annexe A.  
 **Branche :** `feature/M1-acces` (en cours : `feature/ac-auth-autorisation`).  
-**Statut au 19/11/2026 :** socle IoC + auth + droits (`5abc549`) et comptes côté métier/DAO (`b3a655a`) **terminés** — **28 tests verts**. Reste l'interface Swing (LoginPanel/AccountPanel) et T23 en S4.
+**Statut au 19/11/2026 :** socle IoC + auth + droits (`5abc549`), comptes métier/DAO (`b3a655a`) et écrans Swing (`d02aa2c`) **terminés** — **29 tests verts**. Reste T23 / paramètres cabinet en S4.
 
 ## 1. Objectif vérifiable
 Un utilisateur autorisé se connecte ; un mauvais identifiant est refusé sans révéler l'existence du compte ; toute action protégée exige une session valide ; les comptes sont créés, activés et assignés à des rôles sans pouvoir supprimer le dernier administrateur.
@@ -36,10 +36,12 @@ BF-01, BF-02, BF-03, BF-04, BF-05, BF-06, BF-07 · BNF-01, BNF-02 · RG-02, RG-0
 - `service/api/UserService.java` + `service/impl/UserServiceImpl.java` : unicité, activation, dernier admin, rôles, profil.
 - `config/ApplicationContext.java` : DAO utilisateur choisi selon `repository.mode`, bean `UserService` enregistré.
 - `src/main/resources/db/schema.sql` (tables `utilisateur`, `role`, `utilisateur_role`) et `src/main/resources/db/seed.sql` (3 comptes fictifs hachés).
-- `AuthServiceTest`, `AuthorizationServiceTest`, `UserServiceTest`, `SeedSqlTest`.
+- `ui/view/LoginPanel.java`, `ui/view/AccountPanel.java`, `ui/view/ProfilPanel.java` (`d02aa2c`), `ui/model/AccountTableModel.java`.
+- `LoginView` / `MainFrame` / `DentalSoftApplication` câblés avec `UserService` + `AuthorizationService`.
+- `AuthServiceTest`, `AuthorizationServiceTest`, `UserServiceTest`, `SeedSqlTest`, `AccountTableModelTest`.
 
 **Reste à faire :**
-- `ui/view/LoginPanel.java`, `ui/view/AccountPanel.java`, `ui/view/ProfilPanel.java` (T23).
+- Paramètres cabinet (BF-07 / CA-07, T23 S4) avec Meryem : table `cabinet` + `CabinetServiceImpl`.
 - `application-local.properties.example` (déjà présent) — ne jamais committer le fichier réel.
 
 ## 6. Critères d'acceptation à prouver
