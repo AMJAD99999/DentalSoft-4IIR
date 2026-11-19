@@ -108,7 +108,7 @@ Règles : le coordinateur anime la planification **sans être le seul développe
 
 | Membre | US / tâche | Résultat | Preuve (commit, scénario) | Relecteur | Difficulté résolue |
 |---|---|---|---|---|---|
-| Amjad | US-01 / T01 | Ex. configuration IoC | `feat(config): ...` + capture CI | Omar | Ex. surcharge UTF-8 sans BOM |
+| Amjad | US-01 / T01–T02 | IoC configurable + authentification + contrôle des droits centralisé (RG-02 dans `Session`) | `5abc549` + `.\mvnw.cmd -B test` : 18 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine |
 | Omar | … | … | … | … | … |
 | Yassine | … | … | … | … | … |
 | Sami | … | … | … | … | … |
