@@ -2,7 +2,7 @@
 
 **Date :** 2 décembre 2026  
 **Équipe 4IIR — EMSI Rabat :** Amjad Chraibi, Omar Mataoui, Yassine Taimi, Sami Zinbi, Ali Oakil, Meryem Yousfi  
-**Dépôt :** https://github.com/AMJAD99999/DentalSoft-4IIR (privé) · **Branche de référence :** `main`
+**Dépôt :** https://github.com/AMJAD99999/DentalSoft-4IIR (public) · **Branche de référence :** `main`
 
 ---
 
@@ -104,4 +104,4 @@ git checkout -b feature/M2-patient-dossier
 
 **Comptes de démonstration :** `admin/admin123`, `secretaire/sec123`, `medecin/med123`.
 
-> Prochaines actions d'équipe : ajouter les 5 collaborateurs GitHub (Write) et remplacer les pseudos d'exemple dans `.github/CODEOWNERS`.
+> Le dépôt est en **lecture publique** : le professeur et les camarades peuvent consulter l'état immédiatement. Pour **contribuer** (pousser du code), ajouter les 5 camarades en **Write** dans *Settings → Collaborators* et remplacer les pseudos d'exemple dans `.github/CODEOWNERS`.
