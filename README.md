@@ -7,6 +7,21 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 
 ---
 
+## État d'avancement (2 décembre 2026)
+
+| Indicateur | Valeur |
+|---|---|
+| Modules terminés | **1 / 6** — M1 (accès, rôles et comptes) |
+| Tests automatisés | **29 / 29 verts** |
+| Intégration continue | ✅ verte (`Java CI — DentalSoft`) |
+| Dépôt | https://github.com/AMJAD99999/DentalSoft-4IIR |
+
+Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à M6** sont planifiés par sprint.
+
+👉 **Détail complet de l'avancement : [`ETAT_AVANCEMENT.md`](ETAT_AVANCEMENT.md)**
+
+---
+
 ## 1. Ce qui est déjà en place
 
 | Élément | État |
@@ -19,8 +34,8 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 | Mode `memory` permettant de démarrer et tester **sans MySQL** | ✅ |
 | Socle Swing : connexion, fenêtre principale, `JTable`, `SwingWorker` | ✅ |
 | Comptes fictifs avec mots de passe hachés PBKDF2 (aucun mot de passe en clair) | ✅ |
-| Règle RG-02 : le médecin hérite des droits de la secrétaire | ✅ dans le jeu fictif |
-| Tests JUnit exécutables sans base : 9 tests verts | ✅ |
+| Règle RG-02 : le médecin hérite des droits de la secrétaire | ✅ centralisée dans `Session` |
+| Tests JUnit exécutables sans base : 29 tests verts | ✅ |
 | GitHub : `CODEOWNERS`, modèles d'issues/PR, CI Maven | ✅ |
 | Modèle Patient complet (nom, prénom, date de naissance, etc.) | ❌ à faire en S1 — voir cahier des charges |
 | Agenda, consultations, facturation, caisse, tableau de bord | ❌ à faire en S2/S3 — voir backlog |
@@ -94,7 +109,7 @@ Le dépôt contient `mvnw`, `mvnw.cmd` et `.mvn/wrapper/maven-wrapper.properties
 ./mvnw -B clean test
 ```
 
-Au premier appel, le script télécharge Maven 3.9.16 dans `~/.m2/wrapper/dists`, puis utilise ce Maven pour résoudre les dépendances et exécuter les 9 tests JUnit. Résultat attendu : `BUILD SUCCESS`.
+Au premier appel, le script télécharge Maven 3.9.16 dans `~/.m2/wrapper/dists`, puis utilise ce Maven pour résoudre les dépendances et exécuter les 29 tests JUnit. Résultat attendu : `BUILD SUCCESS`.
 
 Dans IntelliJ : **Maven tool window > Reload All Maven Projects**. Le wrapper peut aussi être sélectionné dans **Settings > Build Tools > Maven > Maven home path** si vous préférez qu'IntelliJ l'utilise.
 
@@ -129,13 +144,13 @@ src/main/java/ma/dentalsoft
 │   ├── mySql/                   PatientRepoImpl (JDBC/MySQL)
 │   └── memoryDataBase/          PatientRepoImpl, UserRepoImpl, VirtualDataBase
 ├── service/
-│   ├── api/                     PatientService, AuthService
-│   └── impl/                    PatientServiceImpl, AuthServiceImpl
+│   ├── api/                     PatientService, AuthService, AuthorizationService, UserService
+│   └── impl/                    PatientServiceImpl, AuthServiceImpl, AuthorizationServiceImpl, UserServiceImpl
 ├── shared/                      RepositoryException, PasswordHasher
 └── ui/
     ├── controllers/             Contrôleurs de présentation
-    ├── model/                   PatientTableModel
-    └── view/                    LoginView, MainFrame
+    ├── model/                   PatientTableModel, AccountTableModel
+    └── view/                    LoginView, LoginPanel, MainFrame, AccountPanel, ProfilPanel
 ```
 
 ---
@@ -144,6 +159,8 @@ src/main/java/ma/dentalsoft
 
 | Fichier | Contenu |
 |---|---|
+| `ETAT_AVANCEMENT.md` | **État d'avancement daté** pour l'encadrant et l'équipe |
+| `docs/taches/` | Fiches de rôle M1 à M6, guide et dossier de réalisation M1 |
 | `docs/00_Analyse_ecarts_guide_professeur.md` | Écart entre le ZIP reçu et le guide du professeur |
 | `docs/01_Cahier_des_charges.md` | Cahier des charges académique (BF, BNF, RG, architecture) |
 | `docs/02_Repartition_des_roles.md` | Rôles des 6 étudiants, revues tournantes, preuves |
