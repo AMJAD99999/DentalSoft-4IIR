@@ -1,35 +1,36 @@
 # Proprietaires par zone (affectation officielle du dossier V2.0, chapitre 4).
 # Une PR touchant plusieurs zones demande plusieurs revues.
 # NOTE : remplacer les pseudos d'exemple par les vrais comptes GitHub avant le premier push.
-*                                   @amjad-chraibi @meryem-yousfi
+# Deja renseignes : Amjad (@AMJAD99999), Omar (@omarmaataoui25).
+*                                   @AMJAD99999 @meryem-yousfi
 
 # ---- M1 : Amjad — acces, configuration, integration ----
-/pom.xml                            @amjad-chraibi
-/.mvn/                              @amjad-chraibi
-/mvnw                               @amjad-chraibi
-/mvnw.cmd                           @amjad-chraibi
-/.github/CODEOWNERS                 @amjad-chraibi
-/src/main/java/ma/dentalsoft/config/                          @amjad-chraibi
-/src/main/java/ma/dentalsoft/domain/Utilisateur.java          @amjad-chraibi
-/src/main/java/ma/dentalsoft/domain/Role.java                 @amjad-chraibi
-/src/main/java/ma/dentalsoft/domain/Session.java              @amjad-chraibi
-/src/main/java/ma/dentalsoft/service/api/AuthService.java     @amjad-chraibi
-/src/main/java/ma/dentalsoft/service/api/AuthorizationService.java @amjad-chraibi
-/src/main/java/ma/dentalsoft/service/impl/AuthServiceImpl.java    @amjad-chraibi
-/src/main/java/ma/dentalsoft/service/impl/AuthorizationServiceImpl.java @amjad-chraibi
-/src/main/java/ma/dentalsoft/repository/api/UserRepository.java   @amjad-chraibi
-/src/main/java/ma/dentalsoft/repository/memoryDataBase/UserRepoImpl.java @amjad-chraibi
-/src/main/java/ma/dentalsoft/ui/view/LoginPanel.java          @amjad-chraibi
-/src/main/resources/application.properties                    @amjad-chraibi
+/pom.xml                            @AMJAD99999
+/.mvn/                              @AMJAD99999
+/mvnw                               @AMJAD99999
+/mvnw.cmd                           @AMJAD99999
+/.github/CODEOWNERS                 @AMJAD99999
+/src/main/java/ma/dentalsoft/config/                          @AMJAD99999
+/src/main/java/ma/dentalsoft/domain/Utilisateur.java          @AMJAD99999
+/src/main/java/ma/dentalsoft/domain/Role.java                 @AMJAD99999
+/src/main/java/ma/dentalsoft/domain/Session.java              @AMJAD99999
+/src/main/java/ma/dentalsoft/service/api/AuthService.java     @AMJAD99999
+/src/main/java/ma/dentalsoft/service/api/AuthorizationService.java @AMJAD99999
+/src/main/java/ma/dentalsoft/service/impl/AuthServiceImpl.java    @AMJAD99999
+/src/main/java/ma/dentalsoft/service/impl/AuthorizationServiceImpl.java @AMJAD99999
+/src/main/java/ma/dentalsoft/repository/api/UserRepository.java   @AMJAD99999
+/src/main/java/ma/dentalsoft/repository/memoryDataBase/UserRepoImpl.java @AMJAD99999
+/src/main/java/ma/dentalsoft/ui/view/LoginPanel.java          @AMJAD99999
+/src/main/resources/application.properties                    @AMJAD99999
 
 # ---- M2 : Omar — patients, dossier, SQL ----
-/src/main/java/ma/dentalsoft/domain/Patient.java               @omar-mataoui
-/src/main/java/ma/dentalsoft/domain/DossierMedical.java        @omar-mataoui
-/src/main/java/ma/dentalsoft/repository/api/PatientRepo.java   @omar-mataoui
-/src/main/java/ma/dentalsoft/repository/mySql/                 @omar-mataoui
-/src/main/java/ma/dentalsoft/service/impl/PatientServiceImpl.java @omar-mataoui
-/src/main/java/ma/dentalsoft/ui/view/PatientPanel.java         @omar-mataoui
-/src/main/resources/db/                                        @omar-mataoui
+/src/main/java/ma/dentalsoft/domain/Patient.java               @omarmaataoui25
+/src/main/java/ma/dentalsoft/domain/DossierMedical.java        @omarmaataoui25
+/src/main/java/ma/dentalsoft/repository/api/PatientRepo.java   @omarmaataoui25
+/src/main/java/ma/dentalsoft/repository/mySql/                 @omarmaataoui25
+/src/main/java/ma/dentalsoft/service/impl/PatientServiceImpl.java @omarmaataoui25
+/src/main/java/ma/dentalsoft/ui/view/PatientPanel.java         @omarmaataoui25
+/src/main/resources/db/                                        @omarmaataoui25
 
 # ---- M3 : Yassine — agenda, RDV ----
 /src/main/java/ma/dentalsoft/domain/Rdv.java                   @yassine-taimi
