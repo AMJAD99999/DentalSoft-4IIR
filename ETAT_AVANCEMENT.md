@@ -104,4 +104,4 @@ git checkout -b feature/M2-patient-dossier
 
 **Comptes de démonstration :** `admin/admin123`, `secretaire/sec123`, `medecin/med123`.
 
-> Le dépôt est en **lecture publique** : le professeur et les camarades peuvent consulter l'état immédiatement. Pour **contribuer** (pousser du code), ajouter les 5 camarades en **Write** dans *Settings → Collaborators* et remplacer les pseudos d'exemple dans `.github/CODEOWNERS`.
+> Le dépôt est en **lecture publique** : le professeur et les camarades peuvent consulter l'état immédiatement. Pour **contribuer** (pousser du code), les camarades doivent accepter l'invitation **Write** : Omar (@omarmaataoui25) est invité, les 4 autres restent à ajouter dans *Settings → Collaborators*. Les pseudos d'exemple restants sont à remplacer dans `.github/CODEOWNERS`.
