@@ -13,11 +13,11 @@
 | # | Membre | Module de réalisation proposé | Livrables vérifiables | Fiche détaillée |
 |---|---|---|---|---|
 | M1 | **Amjad CHRAIBI** | Architecture Maven, connexion, rôles et comptes | `LoginPanel`, `AuthService`, `UtilisateurDAO`, contrôle d'accès | [M1](taches/M1_Amjad_Chraibi.md) |
-| M2 | **Omar MATAOUI** | Patients, dossier unique, recherche et archivage | `PatientPanel`, `PatientService`, `PatientDAO`, transaction | [M2](taches/M2_Omar_Mataoui.md) |
-| M3 | **Yassine TAIMI** | Agenda, rendez-vous, contrôle des conflits | `AgendaPanel`, `RdvService`, `RdvDAO`, tests créneaux | [M3](taches/M3_Yassine_Taimi.md) |
-| M4 | **Sami ZINBI** | Consultations, actes et interventions | `DossierPanel`, `ConsultationService`, `InterventionDAO` | [M4](taches/M4_Sami_Zinbi.md) |
-| M5 | **Ali OAKIL** | Factures, paiements et caisse | `CaissePanel`, `FactureDAO`, `PaiementDAO`, soldes | [M5](taches/M5_Ali_Oakil.md) |
-| M6 | **Meryem YOUSFI** | Statistiques, charges, tableaux de bord et documentation | `DashboardPanel`, `ChargeDAO`, tests d'intégration | [M6](taches/M6_Meryem_Yousfi.md) |
+| M2 | **Omar MATAOUI** | Patients, dossier unique, recherche et archivage | `PatientPanel`, `PatientService`, `PatientDAO`, transaction | À produire par M2 |
+| M3 | **Yassine TAIMI** | Agenda, rendez-vous, contrôle des conflits | `AgendaPanel`, `RdvService`, `RdvDAO`, tests créneaux | À produire par M3 |
+| M4 | **Sami ZINBI** | Consultations, actes et interventions | `DossierPanel`, `ConsultationService`, `InterventionDAO` | À produire par M4 |
+| M5 | **Ali OAKIL** | Factures, paiements et caisse | `CaissePanel`, `FactureDAO`, `PaiementDAO`, soldes | À produire par M5 |
+| M6 | **Meryem YOUSFI** | Statistiques, charges, tableaux de bord et documentation | `DashboardPanel`, `ChargeDAO`, tests d'intégration | À produire par M6 |
 
 **Compléments S (documents cliniques, référentiels) :** M4 + M6 en binôme, avec appui de M1 pour les autorisations. Les tickets restent identifiés et attribués individuellement (T21, T22, T23, T24).
 

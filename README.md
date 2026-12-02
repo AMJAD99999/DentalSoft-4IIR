@@ -160,7 +160,7 @@ src/main/java/ma/dentalsoft
 | Fichier | Contenu |
 |---|---|
 | `ETAT_AVANCEMENT.md` | **État d'avancement daté** pour l'encadrant et l'équipe |
-| `docs/taches/` | Fiches de rôle M1 à M6, guide et dossier de réalisation M1 |
+| `docs/taches/` | Fiche, guide et dossier de réalisation M1 (les fiches M2–M6 seront ajoutées par leurs auteurs) |
 | `docs/00_Analyse_ecarts_guide_professeur.md` | Écart entre le ZIP reçu et le guide du professeur |
 | `docs/01_Cahier_des_charges.md` | Cahier des charges académique (BF, BNF, RG, architecture) |
 | `docs/02_Repartition_des_roles.md` | Rôles des 6 étudiants, revues tournantes, preuves |
