@@ -26,14 +26,14 @@
 
 | Commit | Contenu | Preuve |
 |---|---|---|
-| `14f6273` | Socle du projet + Maven Wrapper 3.3.2 / Maven 3.9.16 | `.\mvnw.cmd -B clean test` → 9 tests verts à l'époque |
-| `5abc549` | RG-02 centralisée dans `Session`, `AuthorizationService`, `volatile currentSession`, 9 nouveaux tests | **18 tests verts**, démarrage IoC `memory` validé |
-| `81b6ba5` | Preuve de contribution dans `docs/02` | Ligne de tableau à mon nom |
-| `bc5e2ca` | Répartition officielle des 6 rôles selon le PDF | `docs/02` + 6 fiches |
-| `8102bfb` | Versions PDF de la répartition et des fiches | `docs/pdf/` |
-| `b3a655a` | Tables de sécurité, DAO memoire/JDBC, `UserService`, 10 nouveaux tests | **28 tests verts** à ce stade, démarrage IoC `memory` avec le bean `User` |
-| `30a0ce5` | Documentation de preuve alignée (28 tests, `b3a655a`, traçabilité) | `docs/02`, `docs/05`, `docs/06`, `docs/07` |
-| `d02aa2c` | `LoginPanel`, `AccountPanel`, `ProfilPanel`, `AccountTableModel`, câblage `MainFrame` | **29 tests verts**, compilation des 38 sources OK |
+| `1a36cd2` | Socle du projet + Maven Wrapper 3.3.2 / Maven 3.9.16 | `.\mvnw.cmd -B clean test` → 9 tests verts à l'époque |
+| `4dcac9d` | RG-02 centralisée dans `Session`, `AuthorizationService`, `volatile currentSession`, 9 nouveaux tests | **18 tests verts**, démarrage IoC `memory` validé |
+| `8f6a887` | Preuve de contribution dans `docs/02` | Ligne de tableau à mon nom |
+| `324353e` | Répartition officielle des 6 rôles selon le PDF | `docs/02` + 6 fiches |
+| `61dbdb1` | Versions PDF de la répartition et des fiches | `docs/pdf/` |
+| `25dc80d` | Tables de sécurité, DAO memoire/JDBC, `UserService`, 10 nouveaux tests | **28 tests verts** à ce stade, démarrage IoC `memory` avec le bean `User` |
+| `ff5ac44` | Documentation de preuve alignée (28 tests, `25dc80d`, traçabilité) | `docs/02`, `docs/05`, `docs/06`, `docs/07` |
+| `2704028` | `LoginPanel`, `AccountPanel`, `ProfilPanel`, `AccountTableModel`, câblage `MainFrame` | **29 tests verts**, compilation des 38 sources OK |
 
 **État technique actuel :** `Tests run: 29, Failures: 0, Errors: 0, Skipped: 0` — `BUILD SUCCESS`.  
 **Contexte IoC :** `[OK] Contexte IoC initialise (mode=memory) : Repository, Service, Controller, Auth, Authorization, User.`  
@@ -48,7 +48,7 @@
 
 ---
 
-## 4. Lot P1 — réalisation (terminé le 19/11/2026, commits `b3a655a` et `d02aa2c`)
+## 4. Lot P1 — réalisation (terminé le 19/11/2026, commits `25dc80d` et `2704028`)
 
 ✅ P1.1 à P1.7 sont livrés : 10 tests métier + 1 test headless du modèle de tableau. P1.8 (profil/cabinet, T23 S4) reste à faire avec Meryem.
 
@@ -58,8 +58,8 @@
 | P1.2 | Créer `UserService` : unicité du login, activation, protection du **dernier admin**, attribution des rôles | `service/api/UserService.java`, `service/impl/UserServiceImpl.java` | CA-04/05/06 : dernier admin non désactivable, rôles modifiables | Sami |
 | P1.3 | Écrire les tables de sécurité et un seed fictif | `src/main/resources/db/schema.sql`, `seed.sql` | `utilisateur`, `role`, `utilisateur_role` réexécutables sur base vierge | Omar |
 | P1.4 | Choisir le DAO utilisateur selon `repository.mode` dans le conteneur IoC | `config/ApplicationContext.java`, `application.properties` | Démarrage OK en `memory` **et** en `mysql` | Meryem |
-| P1.5 | Écran `LoginPanel` (Swing) avec message générique | `ui/view/LoginPanel.java` | ✅ `d02aa2c` : `LoginView` délègue au panneau ; déconnexion → retour au login | Sami |
-| P1.6 | Écran `AccountPanel` : créer, désactiver, attribuer des rôles | `ui/view/AccountPanel.java`, `ui/model/AccountTableModel.java` | ✅ `d02aa2c` : boutons admin masqués pour les non-admin, service seule protection | Omar |
+| P1.5 | Écran `LoginPanel` (Swing) avec message générique | `ui/view/LoginPanel.java` | ✅ `2704028` : `LoginView` délègue au panneau ; déconnexion → retour au login | Sami |
+| P1.6 | Écran `AccountPanel` : créer, désactiver, attribuer des rôles | `ui/view/AccountPanel.java`, `ui/model/AccountTableModel.java` | ✅ `2704028` : boutons admin masqués pour les non-admin, service seule protection | Omar |
 | P1.7 | Tests JUnit des nouveaux comportements | `src/test/java/ma/dentalsoft/UserServiceTest.java` | +6 tests minimum : doublon login, inactif, dernier admin, rôles, déconnexion | Meryem |
 | P1.8 | Profil et paramètres cabinet (T23, **S4**) | `ui/view/ProfilPanel.java`, `service/impl/CabinetServiceImpl.java` | CA-03/07 : profil et paramètres rechargés après redémarrage | Meryem |
 
@@ -133,7 +133,7 @@ Le message attendu reste :
   git push -u origin feature/ac-auth-autorisation
   ```
 - [ ] Ouvrir la PR `feature/ac-auth-autorisation` → `main`, relecteur **Omar** ou **Meryem**.
-- [ ] Coller dans la PR : `Tests : .\mvnw.cmd -B test → 29/29 verts ; preuves : 5abc549, b3a655a, d02aa2c ; scénarios SC-01, SC-02, SC-03`.
+- [ ] Coller dans la PR : `Tests : .\mvnw.cmd -B test → 29/29 verts ; preuves : 4dcac9d, 25dc80d, 2704028 ; scénarios SC-01, SC-02, SC-03`.
 - [ ] Ajouter les 5 collègues en **Write** dans *Settings → Collaborators*.
 - [ ] Protéger `main` : PR obligatoire + 1 approbation + CI verte.
 - [ ] Remplacer les pseudos d'exemple dans `.github/CODEOWNERS` par les vrais comptes GitHub.
@@ -169,7 +169,7 @@ Le message attendu reste :
 ## 11. Plan de soutenance — 2 minutes
 
 1. **Le choix d'architecture (30 s)** : « J'ai centralisé RG-02 dans `Session` plutôt que de la dupliquer dans les données fictives. Le médecin hérite de la secrétaire par calcul, une seule fois. »
-2. **La preuve (40 s)** : « 29 tests verts via le wrapper Maven, dont un test qui prouve qu'une secrétaire ne peut pas appeler une action clinique, qu'une session fermée lève une exception et que le dernier administrateur ne peut pas être désactivé. Commits `5abc549`, `b3a655a` et `d02aa2c`. »
+2. **La preuve (40 s)** : « 29 tests verts via le wrapper Maven, dont un test qui prouve qu'une secrétaire ne peut pas appeler une action clinique, qu'une session fermée lève une exception et que le dernier administrateur ne peut pas être désactivé. Commits `4dcac9d`, `25dc80d` et `2704028`. »
 3. **La sécurité (30 s)** : « Message d'erreur identique pour mauvais mot de passe et login inconnu ; mot de passe haché en PBKDF2 ; configuration locale ignorée par Git. »
 4. **Le travail d'équipe (20 s)** : « J'ai fourni le conteneur IoC et le service d'autorisation utilisés par Omar et Sami ; chaque PR passe par une revue et la CI. »
 
@@ -179,14 +179,14 @@ Le message attendu reste :
 
 | Tâche | Date | Commit | Tests | Relecteur | État |
 |---|---|---|---|---|---|
-| P0 — auth + droits | 19/11/2026 | `5abc549` | 18/18 | Omar | ✅ fait |
-| P1.1 — repository comptes | 19/11/2026 | `b3a655a` | 29/29 | Omar | ✅ fait (à relire) |
-| P1.2 — UserService | 19/11/2026 | `b3a655a` | 29/29 | Sami | ✅ fait (à relire) |
-| P1.3 — tables SQL | 19/11/2026 | `b3a655a` | 29/29 | Omar | ✅ fait (à relire) |
-| P1.4 — IoC mode | 19/11/2026 | `b3a655a` | 29/29 | Meryem | ✅ fait (à relire) |
-| P1.5 — LoginPanel | 19/11/2026 | `d02aa2c` | 29/29 | Sami | ✅ fait (à relire) |
-| P1.6 — AccountPanel | 19/11/2026 | `d02aa2c` | 29/29 | Omar | ✅ fait (à relire) |
-| P1.7 — tests | 19/11/2026 | `b3a655a`, `d02aa2c` | 29/29 | Meryem | ✅ fait (à relire) |
+| P0 — auth + droits | 19/11/2026 | `4dcac9d` | 18/18 | Omar | ✅ fait |
+| P1.1 — repository comptes | 19/11/2026 | `25dc80d` | 29/29 | Omar | ✅ fait (à relire) |
+| P1.2 — UserService | 19/11/2026 | `25dc80d` | 29/29 | Sami | ✅ fait (à relire) |
+| P1.3 — tables SQL | 19/11/2026 | `25dc80d` | 29/29 | Omar | ✅ fait (à relire) |
+| P1.4 — IoC mode | 19/11/2026 | `25dc80d` | 29/29 | Meryem | ✅ fait (à relire) |
+| P1.5 — LoginPanel | 19/11/2026 | `2704028` | 29/29 | Sami | ✅ fait (à relire) |
+| P1.6 — AccountPanel | 19/11/2026 | `2704028` | 29/29 | Omar | ✅ fait (à relire) |
+| P1.7 — tests | 19/11/2026 | `25dc80d`, `2704028` | 29/29 | Meryem | ✅ fait (à relire) |
 | P1.8 — profil / cabinet (S4) | | | | Meryem | ☐ (profil fait, cabinet à venir) |
 | GitHub — PR + collaborators | | | | — | ☐ |
 
@@ -195,7 +195,7 @@ Le message attendu reste :
 ## 13. Livrables finaux attendus de ma part
 
 - [ ] Dépôt GitHub avec les deux branches poussées et `main` protégée.
-- [ ] PR fusionnée avec preuves `5abc549`, `b3a655a` et `d02aa2c` et CI verte.
+- [ ] PR fusionnée avec preuves `4dcac9d`, `25dc80d` et `2704028` et CI verte.
 - [x] Comptes fictifs créés via `UserService`, unicité et dernier admin prouvés par des tests.
 - [x] `LoginPanel` et `AccountPanel` fonctionnels, câblés dans `MainFrame`, aucun test de rôle dans la vue.
 - [x] Tables `utilisateur` / `role` / `utilisateur_role` dans `schema.sql` avec seed fictif.

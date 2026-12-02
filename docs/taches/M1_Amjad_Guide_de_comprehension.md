@@ -174,9 +174,9 @@ Résultat attendu : `Tests run: 29, Failures: 0, Errors: 0, Skipped: 0` — `BUI
 
 | Preuve | Référence |
 |---|---|
-| RG-02 + droits centralisés | commit `5abc549` |
-| Comptes, tables SQL, `UserService`, 10 tests | commit `b3a655a` |
-| Écrans Swing + câblage | commit `d02aa2c` |
+| RG-02 + droits centralisés | commit `4dcac9d` |
+| Comptes, tables SQL, `UserService`, 10 tests | commit `25dc80d` |
+| Écrans Swing + câblage | commit `2704028` |
 | Suite complète | 29 tests verts, `mvnw.cmd -B clean test` |
 | Dossier de suivi détaillé | `docs/taches/M1_Amjad_Chraibi_Dossier_de_realisation.md` |
 | Fiche de rôle officielle | `docs/02_Repartition_des_roles.md` |
