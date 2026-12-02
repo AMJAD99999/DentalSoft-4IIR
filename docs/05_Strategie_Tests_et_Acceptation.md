@@ -20,6 +20,11 @@ Les tests servent à produire une **preuve** pour chaque critère d'acceptation.
 | `AppTest` | Stockage des champs `Patient` et tri par nom. |
 | `PatientMemoryRepoTest` | CRUD complet en mémoire sans MySQL (9 enregistrements fictifs). |
 | `PatientServiceTest` | Tri par nom insensible à la casse ; création + récupération via le service. |
+| `AuthServiceTest` | Connexion valide, message générique identique, compte inactif refusé, déconnexion (BF-01/02, BNF-01). |
+| `AuthorizationServiceTest` | Session obligatoire, refus secrétaire sur action clinique, RG-02 médecin ⊇ secrétaire, admin ≠ médecin (BNF-01, RG-02/03). |
+| `UserServiceTest` | Unicité du login (casse ignorée), mot de passe haché, dernier admin protégé, attribution des rôles, profil, refus sans session (BF-03 à BF-06, RG-03). |
+| `SeedSqlTest` | Les trois hachages du `seed.sql` sont vérifiables avec `PasswordHasher` (BNF-02). |
+| `AccountTableModelTest` | Modèle de tableau des comptes (headless) : colonnes, libellés d'état, aucune règle métier dans la vue. |
 | `PasswordHasherTest` | Hachage PBKDF2 : bon mot de passe accepté, mauvais et hash malformé refusés. |
 
 Exécution locale avec le **Maven Wrapper inclus** (aucun Maven installé requis) :
@@ -39,10 +44,10 @@ Le wrapper télécharge Maven 3.9.16 au premier appel, puis exécute les tests a
 Vérification manuelle de secours avec le JDK d'IntelliJ (sans Maven) :
 
 ```powershell
-& "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\jbr\bin\java.exe" -cp "<deps>;out;out-test" org.junit.runner.JUnitCore ma.dentalsoft.AppTest ma.dentalsoft.PatientMemoryRepoTest ma.dentalsoft.PatientServiceTest ma.dentalsoft.PasswordHasherTest
+& "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\jbr\bin\java.exe" -cp "<deps>;out;out-test" org.junit.runner.JUnitCore ma.dentalsoft.AccountTableModelTest ma.dentalsoft.AppTest ma.dentalsoft.AuthServiceTest ma.dentalsoft.AuthorizationServiceTest ma.dentalsoft.PatientMemoryRepoTest ma.dentalsoft.PatientServiceTest ma.dentalsoft.SeedSqlTest ma.dentalsoft.UserServiceTest ma.dentalsoft.PasswordHasherTest
 ```
 
-Résultat attendu au 19 novembre 2026 : **9 tests verts**.
+Résultat obtenu le 19 novembre 2026 : **29 tests verts** (`BUILD SUCCESS`).
 
 ---
 

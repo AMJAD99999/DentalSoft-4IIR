@@ -5,6 +5,9 @@ out-test/
 *.iml
 .DS_Store
 
+# Artefacts d'outils locaux (non livrables)
+.claude/
+
 # Configuration locale contenant des identifiants : ne jamais versionner
 application-local.properties
 src/main/resources/application-local.properties
