@@ -1,118 +1,144 @@
 # Répartition des rôles et responsabilités — Équipe DentalSoft
 
-**Principe du professeur :** chaque membre réalise un parcours complet avec **vue + service + DAO + vérification**, puis relit un autre module. M5 et M6 ne sont pas limités au rapport ou au PowerPoint : ils ont une contribution métier démontrable.
+**Source d'autorité :** `DentalSoft_Dossier_Specification_Professionnel_YOU_SMILE.pdf` (V2.0, 19 novembre 2026), chapitre 4, backlog T01–T28, sprint backlog SB-01–SB-08 et annexes A/B/C/D/F. Ce dossier est une **proposition à valider** par l'encadrant ; les points marqués ⚠️ restent arbitrables.
+
+**Principe du professeur :** chaque membre réalise un parcours complet **vue + service + DAO + preuve de test**, puis relit un autre module. M5 et M6 ne sont pas limités au rapport : ils ont une contribution métier démontrable.
+
+> **Correction importante :** l'ancienne version de ce document attribuait la facturation à Sami et les ordonnances à Ali. L'affectation officielle du PDF est **l'inverse** : Sami = consultations/actes, Ali = facturation/caisse. Le code n'étant pas encore écrit sur ces modules, le changement n'a aucun impact technique.
 
 ---
 
-## 1. Carte d'équipe
+## 1. Carte d'équipe — affectation officielle (PDF chapitre 4)
 
-| # | Membre | Parcours principal | Responsabilité technique | Zones de code (CODEOWNERS) |
+| # | Membre | Module de réalisation proposé | Livrables vérifiables | Fiche détaillée |
 |---|---|---|---|---|
-| M1 | **Amjad Chraibi** | Administration, session et droits | Coordinateur S1, intégrateur S4, configuration Maven/IoC/GitHub, authentification | `pom.xml`, `.github/`, `config/`, `service/api/AuthService*`, `service/impl/AuthServiceImpl*`, `domain/Utilisateur*`, `domain/Role*`, `domain/Session*` |
-| M2 | **Omar Mataoui** | Patients et dossier médical | Modèle de données, scripts SQL, transaction patient + dossier (RG-01) | `domain/Patient*`, `repository/api/PatientRepo*`, `repository/mySql/`, `src/main/resources/db/`, `service/impl/PatientServiceImpl*` |
-| M3 | **Yassine Taimi** | Agenda, RDV et consultations | Règles de chevauchement, lifecycle consultation, interventions | `domain/Rdv*`, `domain/Consultation*`, `domain/Intervention*`, `repository/*/Rdv*`, `service/*/Rdv*`, `service/*/Consultation*` |
-| M4 | **Sami Zinbi** | Facturation, paiements et caisse | `BigDecimal`, verrouillage du reste à payer, référence unique | `domain/Facture*`, `domain/Paiement*`, `domain/Charge*`, `repository/*/Facture*`, `service/*/Facturation*`, `service/*/Caisse*` |
-| M5 | **Ali Oakil** | Référentiels, ordonnances, certificats, documents | Composants Swing réutilisables, impression sans effet de bord | `domain/Acte*`, `domain/Ordonnance*`, `domain/Certificat*`, `repository/*/Referentiel*`, `ui/view/`, `ui/model/` |
-| M6 | **Meryem Yousfi** | Indicateurs, charges, filtres, qualité | Tests, reproductibilité, documentation, revue des critères | `src/test/`, `domain/Dashboard*`, `service/*/Dashboard*`, `docs/`, `README.md`, `.github/workflows/` |
+| M1 | **Amjad CHRAIBI** | Architecture Maven, connexion, rôles et comptes | `LoginPanel`, `AuthService`, `UtilisateurDAO`, contrôle d'accès | [M1](taches/M1_Amjad_Chraibi.md) |
+| M2 | **Omar MATAOUI** | Patients, dossier unique, recherche et archivage | `PatientPanel`, `PatientService`, `PatientDAO`, transaction | [M2](taches/M2_Omar_Mataoui.md) |
+| M3 | **Yassine TAIMI** | Agenda, rendez-vous, contrôle des conflits | `AgendaPanel`, `RdvService`, `RdvDAO`, tests créneaux | [M3](taches/M3_Yassine_Taimi.md) |
+| M4 | **Sami ZINBI** | Consultations, actes et interventions | `DossierPanel`, `ConsultationService`, `InterventionDAO` | [M4](taches/M4_Sami_Zinbi.md) |
+| M5 | **Ali OAKIL** | Factures, paiements et caisse | `CaissePanel`, `FactureDAO`, `PaiementDAO`, soldes | [M5](taches/M5_Ali_Oakil.md) |
+| M6 | **Meryem YOUSFI** | Statistiques, charges, tableaux de bord et documentation | `DashboardPanel`, `ChargeDAO`, tests d'intégration | [M6](taches/M6_Meryem_Yousfi.md) |
+
+**Compléments S (documents cliniques, référentiels) :** M4 + M6 en binôme, avec appui de M1 pour les autorisations. Les tickets restent identifiés et attribués individuellement (T21, T22, T23, T24).
+
+**Règle d'appui :** un membre peut aider un autre, mais le ticket garde son responsable officiel dans la matrice de contribution.
 
 ---
 
-## 2. Fiches individuelles
+## 2. Backlog réparti — T01 à T28 (qui fait quoi)
 
-### M1 — Amjad Chraibi — Administration & intégration
+Légende : **M** =Must, **S** = Should. Les codes T restent les codes internes du PDF ; aucune dépendance Jira n'est imposée (GitHub suffit).
 
-**Besoins :** BF-01 à BF-07, BNF-01, BNF-02.  
-**Livrables :** dépôt GitHub créé et protégé ; `CODEOWNERS` ; CI verte ; `ApplicationContext` et `AppConfig` ; comptes fictifs hachés ; service d'authentification et contrôle des droits ; scénario « refus d'une action non autorisée ».  
-**Preuve attendue :** connexion valide, refus générique d'un mauvais mot de passe, session déconnectée qui ne peut plus appeler un service, `./mvnw -B test` vert sur la PR.  
-**Dépend de :** rien (il fournit la configuration commune).  
-**Relecteurs possibles :** M2, M6.
-
-### M2 — Omar Mataoui — Patients & dossier médical
-
-**Besoins :** BF-08 à BF-13, RG-01, RG-04, RG-13.  
-**Livrables :** `schema.sql` / `seed.sql` complets ; entité Patient étendue ; DAO et service de création atomique patient + dossier ; archivage sans suppression physique ; DTO secrétaire sans observations cliniques.  
-**Preuve attendue :** simulation d'erreur sur le dossier → aucun patient partiel ; unicité du dossier vérifiée ; patient archivé non consultable pour de nouveaux RDV.  
-**Dépend de :** M1 (configuration), M5 (composants Swing de formulaire).  
-**Relecteurs possibles :** M1, M3.
-
-### M3 — Yassine Taimi — Agenda, RDV & consultations
-
-**Besoins :** BF-14 à BF-21, BF-23, BF-24, RG-05, RG-06, RG-07.  
-**Livrables :** agenda par médecin/période ; indisponibilités ; création/déplacement/annulation de RDV avec contrôle de chevauchement ; file d'attente ARRIVE → EN_COURS ; consultations liées au dossier ; interventions avec prix appliqué et dent facultative.  
-**Preuve attendue :** deux tentatives simultanées sur le même créneau → un seul RDV accepté ; le passage EN_COURS retire le patient de la file ; deux interventions persistées et total calculable.  
-**Dépend de :** M2 (patient/dossier), M5 (actes et tarifs).  
-**Relecteurs possibles :** M2, M4.
-
-### M4 — Sami Zinbi — Facturation, paiements & caisse
-
-**Besoins :** BF-28 à BF-32, BF-34, RG-08, RG-09, RG-10, RG-12.  
-**Livrables :** génération de facture depuis consultation validée ; `BigDecimal` partout ; `DECIMAL(12,2)` en SQL ; validation figeant le total ; paiements avec référence unique et contrôle du reste ; calcul recettes/charges/solde.  
-**Preuve attendue :** 400,00 + 450,00 → 850,00 MAD ; paiements 300 + 550 soldent ; un troisième paiement est refusé ; modification du tarif catalogue après validation ne change pas le total.  
-**Dépend de :** M3 (consultation validée), M5 (impression du reçu).  
-**Relecteurs possibles :** M3, M6.
-
-### M5 — Ali Oakil — Référentiels, documents & UI Swing
-
-**Besoins :** BF-22, BF-25, BF-26, BF-27, BF-35 ; appui à BNF-04.  
-**Livrables :** catalogue des actes et médicaments ; ordonnances et certificats avec statuts brouillon/émis ; aperçu et impression sans création de données ; composants Swing communs (tables, formulaires, messages) ; respect de la charte `#673AB7`.  
-**Preuve attendue :** ordonnance non valide sans ligne ; certificat avec fin < début refusé ; réimpression ne crée ni facture ni paiement ; fenêtre responsive pendant un appel lent.  
-**Dépend de :** M2 (patient), M3 (consultation), M4 (facture).  
-**Relecteurs possibles :** M6, M1.
-
-### M6 — Meryem Yousfi — Pilotage, qualité & documentation
-
-**Besoins :** BF-33, BF-36, BNF-03, BNF-05, BNF-07, BNF-08.  
-**Livrables :** tableau de bord calculé ; filtres et pagination déterministes ; stratégie de tests JUnit ; scénario de démonstration ; cahier des charges et rapport final maintenus ; vérification sur environnement propre.  
-**Preuve attendue :** trois mesures de performance conservées ; installation sur poste vierge réussie sans modifier le code ; matrice de traçabilité à jour ; aucun secret ni donnée sensible dans les logs.  
-**Dépend de :** tous (elle consolide les livrables).  
-**Relecteurs possibles :** M4, M1.
+| Epic | Tâche | Contenu attendu | Resp. | Prio | Sprint |
+|---|---|---|---|---|---|
+| EP-A Accès | T01 | Configurer l'environnement Maven et la structure DAO ⚠️ | M1 | M | S1 |
+| EP-A Accès | T02 | Configurer MySQL, scripts et données fictives | M1 + M2 | M | S1 |
+| EP-A Accès | T03 | Créer l'écran Login et l'authentification | M1 | M | S1 |
+| EP-A Accès | T04 | Créer comptes, rôles et contrôle d'accès | M1 | M | S1 |
+| EP-B Patients | T05 | Coder `Patient` et `PatientDAO` | M2 | M | S1 |
+| EP-B Patients | T06 | Créer patient + dossier dans une transaction | M2 | M | S1 |
+| EP-B Patients | T07 | UI patient : ajout, édition, archivage | M2 | M | S1 |
+| EP-C Agenda | T08 | Coder le modèle RDV et la contrainte calendrier | M3 | M | S2 |
+| EP-C Agenda | T09 | Service RDV + contrôle de conflit | M3 | M | S2 |
+| EP-C Agenda | T10 | Agenda Swing filtré par médecin/date | M3 | M | S2 |
+| EP-D Clinique | T11 | Dossier clinique autorisé par rôle | M4 | M | S2 |
+| EP-D Clinique | T12 | DAO consultations liées au dossier/RDV | M4 | M | S2 |
+| EP-D Clinique | T13 | Actes et interventions avec prix figés | M4 | M | S2 |
+| EP-E Finance | T14 | Générer et valider une facture unique ⚠️ | M5 | M | S3 |
+| EP-E Finance | T15 | Paiements partiels / idempotence | M5 | M | S3 |
+| EP-E Finance | T16 | Vue caisse et situation financière ⚠️ | M5 | M | S3 |
+| EP-F Pilotage | T17 | Requêtes des indicateurs de base | M6 | S | S3 |
+| EP-F Pilotage | T18 | Charges du cabinet | M6 | S | S3 |
+| EP-D Clinique | T19 | Antécédents et indisponibilités | M3 + M4 | S | S3 |
+| EP-C Agenda | T20 | File d'attente des arrivées | M3 | S | S3 |
+| EP-G Docs | T21 | Ordonnances / médicaments | M4 + M6 | S | S3 |
+| EP-G Docs | T22 | Certificats médicaux | M4 + M6 | S | S3 |
+| EP-A Accès | T23 | Profil et paramètres du cabinet ⚠️ | M1 + M6 | S | S4 |
+| EP-G Docs | T24 | Prévisualiser / imprimer documents | M5 + M4 | S | S4 |
+| EP-H Livraison | T25 | Filtres / pagination sur listes | M2 + M6 | M | S4 |
+| EP-H Livraison | T26 | Tests droits et erreurs métiers | Tous | M | S4 |
+| EP-H Livraison | T27 | README, scripts, guide et vidéo | Tous | M | S4 |
+| EP-H Livraison | T28 | Stabilisation, revue et paquet final | Tous | M | Clôture |
 
 ---
 
-## 3. Responsabilités tournantes par sprint
+## 3. Sprint backlog de référence — S1 (SB-01 à SB-08)
 
-| Sprint | Coordinateur | Intégrateur | Relecteur des critères |
+Objectif démontrable de S1 : *un utilisateur autorisé se connecte, crée un patient et son dossier, puis les retrouve après redémarrage.*
+
+| Ticket | Tâche | Responsable | Relecteur | Charge | Définition vérifiable | État réel au 19/11 |
+|---|---|---|---|---|---|---|
+| SB-01 | Initialiser Maven et l'environnement ⚠️ | Amjad | Omar | 4 h | `mvn test`, appli démarre | ✅ fait (wrapper 3.9.16 ; 29 tests au total) |
+| SB-02 | Compte utilisateur, login et session | Amjad | Sami | 6 h | connexion / refus prouvés | ✅ fait (commit `5abc549`) |
+| SB-03 | Créer script patient/dossier | Omar | Ali | 4 h | FK et UQ contrôlées | à faire |
+| SB-04 | Service création patient atomique | Omar | Amjad | 6 h | rollback testé | à faire |
+| SB-05 | Écran de saisie et recherche patient | Omar + Meryem | Yassine | 6 h | Swing et rechargement | à faire |
+| SB-06 | Contrôle DTO selon rôle | Sami | Amjad | 3 h | notes masquées côté requête | à faire |
+| SB-07 | Jeu de données et tests intégrés | Ali + Yassine | Meryem | 4 h | scénario bout en bout | à faire |
+| SB-08 | README et bilan sprint | Meryem | Tous | 3 h | installation reproduite | en cours |
+
+> Les dates de référence du PDF ont commencé avant sa rédaction. On met à jour l'état réel **sans modifier rétroactivement les preuves** (PV-09).
+
+---
+
+## 4. Responsabilités transversales et garde-fous (PDF chapitre 4)
+
+| Rôle | Mission | Règle de fonctionnement |
+|---|---|---|
+| Coordinateur | Prépare le sprint, anime les points, arbitre avec l'encadrant | Ne développe pas seul les fonctionnalités centrales |
+| Intégrateur GitHub | Contrôle la compilation commune et les Pull Requests | Fusion après revue et tests, sans écraser `main` |
+| Collecteur des livrables | Regroupe captures, scripts, diagrammes, résultats de tests | Conserve la version et l'auteur de chaque preuve |
+| Relecteur / testeur | Exécute le scénario, vérifie droits et critères | L'auteur d'une tâche ne la valide pas seul |
+| Rédacteur / rapporteur | Maintient README, dossier et comptes rendus | Contributions de tous, pas d'une seule personne |
+
+### Rotation prévisionnelle
+
+| Sprint | Coordinateur | Intégrateur GitHub | Collecteur | Relecteur critères | Rédacteur |
+|---|---|---|---|---|---|
+| S1 | Amjad | Amjad | Meryem | Omar / Sami | Meryem |
+| S2 | Omar | Omar | Ali | Yassine / M4 | Meryem |
+| S3 | Yassine | Meryem | Meryem | Sami / Ali | Meryem |
+| S4 | Meryem | Amjad | Meryem | Tous | Meryem |
+
+Règle d'or : **l'intégrateur n'est jamais l'auteur unique de la PR qu'il fusionne.**
+
+---
+
+## 5. Décisions en attente d'arbitrage (⚠️)
+
+| ID | Sujet | Position retenue provisoirement | À valider par |
 |---|---|---|---|
-| S1 | Amjad | Omar | Meryem |
-| S2 | Omar | Yassine | Sami |
-| S3 | Yassine | Sami | Ali |
-| S4 | Meryem | Amjad | Omar |
-
-Règles : le coordinateur anime la planification **sans être le seul développeur** ; l'intégrateur vérifie que la version commune compile et que les scripts sont partagés ; le relecteur contrôle les CA. **L'auteur d'une tâche ne valide jamais seul sa propre intégration.**
-
----
-
-## 4. Rythme de réunion
-
-| Moment | Organisation |
-|---|---|
-| Début de sprint | Planification 30–45 min : objectif, US, critères, responsable, relecteur, capacité. |
-| Pendant le sprint | Deux points courts par semaine : réalisé / prochaine action / blocage. Un blocage est signalé dès son apparition. |
-| Fin de sprint | Revue 15–20 min : démonstration intégrée, questions individuelles, écarts, décisions. |
-| Après la revue | Rétrospective 15 min : une amélioration vérifiable retenue pour le sprint suivant. |
+| PV-02 | Droits financiers du médecin (RG-02 vs cases N) | Contrôle de droits centralisé ; **ne pas accorder l'écriture finance au médecin** avant décision | Encadrant |
+| Tech | JDK 25 (PDF) vs Java 17 (guide + notre `pom.xml` + CI) | **Java 17 maintenu** ; pas de changement du `pom.xml` | Encadrant si changement souhaité |
+| Charte | Navy `#152B3D` / Teal `#047E73` (PDF) vs `#673AB7` / `#03A9F4` (notre cahier) | **Charte du cahier maintenue** pour tous les `JPanel` | Encadrant |
+| Paths | `src/main/resources/sql` + `application.properties.example` (PDF) vs `db/` + `application-local.properties.example` (notre code) | **Chemins actuels maintenus** | Encadrant |
+| Message | « Connexion impossible » (PDF) vs « Identifiant ou mot de passe incorrect. » (notre code) | **Message actuel maintenu**, générique et conforme BNF-01 | Encadrant |
 
 ---
 
-## 5. Définition commune du travail terminé (DoD)
+## 6. Définition commune du travail terminé (DoD)
 
-- Les critères d'acceptation de l'US sont vérifiés.
-- La fonctionnalité est dans la **version commune** (PR fusionnée, CI verte).
-- Le parcours traverse vue, service et DAO prévus ; droits et cas d'erreur vérifiés.
-- Un autre membre a relu et rejoué le scénario.
-- Scripts SQL et documentation évoluent avec le code.
-- La tâche possède une preuve : version identifiée, scénario, résultat, auteur ; les limites connues sont annoncées.
+- Les critères d'acceptation du ticket sont vérifiés et rejoués par une autre personne.
+- Le parcours traverse **vue → service → DAO** ; aucun SQL dans la vue.
+- Les autorisations passent par `AuthorizationService`, jamais par un test de rôle dans un `JPanel`.
+- Les cas d'erreur sont testés, y compris le message générique.
+- `.\mvnw.cmd -B test` est vert ; la fonctionnalité tourne dans la branche commune.
+- Scripts SQL, README et matrice de traçabilité évoluent avec le code.
+- Aucun secret ni donnée réelle n'est poussé.
+
+**Convention de branche :** `feature/M<num>-<description>` (ex. `feature/M2-patient-dossier`). Le préfixe `DENT-xx` du PDF n'est pas imposé : on utilise GitHub, pas Jira.
 
 ---
 
-## 6. Tableau de contribution à tenir à jour
+## 7. Tableau de contribution à tenir à jour
 
 | Membre | US / tâche | Résultat | Preuve (commit, scénario) | Relecteur | Difficulté résolue |
 |---|---|---|---|---|---|
-| Amjad | US-01 / T01 | Ex. configuration IoC | `feat(config): ...` + capture CI | Omar | Ex. surcharge UTF-8 sans BOM |
-| Omar | … | … | … | … | … |
-| Yassine | … | … | … | … | … |
-| Sami | … | … | … | … | … |
-| Ali | … | … | … | … | … |
-| Meryem | … | … | … | … | … |
+| Amjad | US-01 / T01–T04 | IoC configurable + authentification + contrôle des droits centralisé + comptes (tables SQL, DAO dual mode, `UserService`) + écrans Swing (`LoginPanel`, `AccountPanel`, `ProfilPanel`) | `5abc549`, `b3a655a`, `d02aa2c` + `.\mvnw.cmd -B test` : 29 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse ; aucun test de rôle dans la vue |
+| Omar | T05–T07 | … | … | … | … |
+| Yassine | T08–T10, T20 | … | … | … | … |
+| Sami | T11–T13, T19, T21 | … | … | … | … |
+| Ali | T14–T16, T24 | … | … | … | … |
+| Meryem | T17, T18, T21–T23, T25 | … | … | … | … |
 
 > Les nombres de commits et les volumes de lignes **ne remplacent pas** cette vérification. À chaque revue, chaque membre explique une contribution, ses choix et son interaction avec un autre module.
