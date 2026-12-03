@@ -1,6 +1,6 @@
 # État d'avancement — DentalSoft V1.0
 
-**Date :** 2 décembre 2026  
+**Date :** 3 décembre 2026  
 **Équipe 4IIR — EMSI Rabat :** Amjad Chraibi, Omar Mataoui, Yassine Taimi, Sami Zinbi, Ali Oakil, Meryem Yousfi  
 **Dépôt :** https://github.com/AMJAD99999/DentalSoft-4IIR (public) · **Branche de référence :** `main`
 
@@ -17,6 +17,8 @@
 | Base technique | Java 17, Maven Wrapper 3.9.16, Swing, JDBC, MySQL 8 |
 
 Le socle et le module **M1** sont livrés et démontrables. Les modules **M2 à M6** sont planifiés par sprint (§5) et démarrent sur cette base.
+
+👉 **Présentation pour la revue (11 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf)**
 
 ---
 

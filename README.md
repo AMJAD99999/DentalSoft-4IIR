@@ -7,7 +7,7 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 
 ---
 
-## État d'avancement (2 décembre 2026)
+## État d'avancement (3 décembre 2026)
 
 | Indicateur | Valeur |
 |---|---|
@@ -18,7 +18,8 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 
 Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à M6** sont planifiés par sprint.
 
-👉 **Détail complet de l'avancement : [`ETAT_AVANCEMENT.md`](ETAT_AVANCEMENT.md)**
+👉 **Détail complet de l'avancement : [`ETAT_AVANCEMENT.md`](ETAT_AVANCEMENT.md)**  
+👉 **Présentation pour l'encadrant (PDF, 11 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf)**
 
 ---
 
