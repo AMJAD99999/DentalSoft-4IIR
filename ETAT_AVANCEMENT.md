@@ -20,6 +20,8 @@ Le socle et le module **M1** sont livrés et démontrables. Les modules **M2 à 
 
 👉 **Présentation pour la revue (11 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf)**
 
+> Les dossiers de tâches sont livrés **séparément**, un par membre (`DentalSoft_Taches.zip`) : le dépôt ne garde que les PDF des livrables.
+
 ---
 
 ## 2. Avancement par module
