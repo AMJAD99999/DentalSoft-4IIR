@@ -150,4 +150,21 @@ public class UserRepoImpl implements UserRepository {
                 existing.isActif()));
         return true;
     }
+
+    @Override
+    public boolean updatePassword(Long id, String passwordHash) {
+        Utilisateur existing = findById(id);
+        if (existing == null || passwordHash == null || passwordHash.isBlank()) {
+            return false;
+        }
+        store(new Utilisateur(
+                existing.getId(),
+                existing.getLogin(),
+                existing.getNom(),
+                existing.getPrenom(),
+                passwordHash,
+                existing.getRoles(),
+                existing.isActif()));
+        return true;
+    }
 }

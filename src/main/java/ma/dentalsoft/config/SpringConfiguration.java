@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.util.Properties;
 import ma.dentalsoft.repository.api.PatientRepo;
 import ma.dentalsoft.repository.api.UserRepository;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -56,7 +57,7 @@ public class SpringConfiguration {
     static class MysqlRepositories {
 
         @Bean(destroyMethod = "close")
-        public Connection connection(Properties appProperties) {
+        public Connection connection(@Qualifier("appProperties") Properties appProperties) {
             return JdbcConnectionFactory.createConnection(appProperties);
         }
 

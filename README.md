@@ -11,15 +11,17 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 
 | Indicateur | Valeur |
 |---|---|
+| Avancement global (moyenne des 6 modules) | **24 %** |
 | Modules terminés | **1 / 6** — M1 (accès, rôles et comptes) |
-| Tests automatisés | **29 / 29 verts** |
+| Tests automatisés | **46 / 46 verts** |
 | Intégration continue | ✅ verte (`Java CI — DentalSoft`) |
 | Dépôt | https://github.com/AMJAD99999/DentalSoft-4IIR |
 
 Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à M6** sont planifiés par sprint.
 
 👉 **Détail complet de l'avancement : [`ETAT_AVANCEMENT.md`](ETAT_AVANCEMENT.md)**  
-👉 **Présentation pour l'encadrant (PDF, 11 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf)**
+👉 **Présentation pour l'encadrant (PDF, 18 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf)**  
+👉 **Rapport d'intégration : [`docs/10_Rapport_integration.md`](docs/10_Rapport_integration.md)**
 
 ---
 
@@ -36,7 +38,7 @@ Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à
 | Socle Swing : connexion, fenêtre principale, `JTable`, `SwingWorker` | ✅ |
 | Comptes fictifs avec mots de passe hachés PBKDF2 (aucun mot de passe en clair) | ✅ |
 | Règle RG-02 : le médecin hérite des droits de la secrétaire | ✅ centralisée dans `Session` |
-| Tests JUnit exécutables sans base : 29 tests verts | ✅ |
+| Tests JUnit exécutables sans base : 46 tests verts | ✅ |
 | GitHub : `CODEOWNERS`, modèles d'issues/PR, CI Maven | ✅ |
 | Modèle Patient complet (nom, prénom, date de naissance, etc.) | ❌ à faire en S1 — voir cahier des charges |
 | Agenda, consultations, facturation, caisse, tableau de bord | ❌ à faire en S2/S3 — voir backlog |
@@ -112,11 +114,40 @@ Le dépôt contient `mvnw`, `mvnw.cmd` et `.mvn/wrapper/maven-wrapper.properties
 ./mvnw -B clean test
 ```
 
-Au premier appel, le script télécharge Maven 3.9.16 dans `~/.m2/wrapper/dists`, puis utilise ce Maven pour résoudre les dépendances et exécuter les 29 tests JUnit. Résultat attendu : `BUILD SUCCESS`.
+Au premier appel, le script télécharge Maven 3.9.16 dans `~/.m2/wrapper/dists`, puis utilise ce Maven pour résoudre les dépendances et exécuter les 46 tests JUnit. Résultat attendu : `BUILD SUCCESS`.
 
 Dans IntelliJ : **Maven tool window > Reload All Maven Projects**. Le wrapper peut aussi être sélectionné dans **Settings > Build Tools > Maven > Maven home path** si vous préférez qu'IntelliJ l'utilise.
 
-### 3.6 Comptes fictifs de démonstration
+### 3.6 Construire et lancer le JAR avec une configuration externe
+
+Le JAR est construit par `maven-shade-plugin` (dépendances embarquées, `Main-Class` = `ma.dentalsoft.DentalSoftApplication`).
+
+```powershell
+.\mvnw.cmd -B -DskipTests package
+# produits : target\DentalSoft-1.0.0.jar
+```
+
+Placer **`application.properties` à côté du JAR** (obligatoire pour le mode `mysql`) :
+
+```properties
+repository.mode=mysql
+dataSource.driver=com.mysql.cj.jdbc.Driver
+dataSource.url=jdbc:mysql://localhost:3306/dentalSoftBD
+dataSource.user=root
+dataSource.pass=VotreMotDePasseLocal
+```
+
+Puis lancer :
+
+```powershell
+java -jar DentalSoft-1.0.0.jar
+# ou, si le fichier est ailleurs :
+java -Ddentalsoft.config=C:\chemin\application.properties -jar DentalSoft-1.0.0.jar
+```
+
+`AppConfig` charge dans cet ordre : classpath, puis fichier à côté du JAR, puis `application-local.properties`, puis le fichier désigné par `-Ddentalsoft.config`. Le JAR reste donc configurable **sans recompilation**.
+
+### 3.7 Comptes fictifs de démonstration
 
 | Identifiant | Mot de passe | Rôles |
 |---|---|---|
@@ -138,22 +169,25 @@ pom.xml                                Dependances et configuration de build
 src/main/java/ma/dentalsoft
 ├── DentalSoftApplication.java   Point d'entrée Swing
 ├── ConsoleApp.java              Mode diagnostic console
-├── config/                      AppConfig, ApplicationContext, JdbcConnectionFactory
+├── config/                      AppConfig, ApplicationContext, SpringConfiguration, JdbcConnectionFactory
 ├── domain/                      Patient, Utilisateur, Role, Session
-├── dto/                         (à créer : projections de lecture)
+├── dto/                         AuthRequest, AuthResult, UserPrincipal, UserProfileDto, PasswordChangeRequest
 ├── repository/
-│   ├── api/                     PatientRepo, UserRepository, CrudRepo
+│   ├── api/                     PatientRepo, UserRepository (+ updatePassword), CrudRepo
 │   ├── jdbc/                    JdbcUtil, RowMappers
-│   ├── mySql/                   PatientRepoImpl (JDBC/MySQL)
+│   ├── mySql/                   PatientRepoImpl, UserRepoImpl (JDBC/MySQL)
 │   └── memoryDataBase/          PatientRepoImpl, UserRepoImpl, VirtualDataBase
 ├── service/
-│   ├── api/                     PatientService, AuthService, AuthorizationService, UserService
-│   └── impl/                    PatientServiceImpl, AuthServiceImpl, AuthorizationServiceImpl, UserServiceImpl
+│   ├── api/                     PatientService, AuthService, AuthorizationService, UserService,
+│   │                            LoginFormValidator, PasswordEncoder
+│   └── impl/                    PatientServiceImpl, AuthServiceImpl, AuthorizationServiceImpl,
+│                                UserServiceImpl, LoginFormValidatorImpl, Pbkdf2PasswordEncoder
 ├── shared/                      RepositoryException, PasswordHasher
 └── ui/
-    ├── controllers/             Contrôleurs de présentation
+    ├── controllers/             LoginController, PatientController (+ implémentations)
     ├── model/                   PatientTableModel, AccountTableModel
-    └── view/                    LoginView, LoginPanel, MainFrame, AccountPanel, ProfilPanel
+    └── view/                    LoginView, LoginPanel, MainFrame, AccountPanel, ProfilPanel,
+                                 PasswordChangeDialog
 ```
 
 ---
@@ -164,7 +198,9 @@ src/main/java/ma/dentalsoft
 |---|---|
 | `ETAT_AVANCEMENT.md` | **État d'avancement daté** pour l'encadrant et l'équipe |
 | `docs/taches/` | **Un dossier de tâches par membre** (M1 à M6) : fiche `.md` + PDF |
-| `docs/presentation/` | Présentation PDF/HTML de la revue du 3 décembre 2026 |
+| `docs/presentation/` | Présentation PDF/HTML de la revue du 3 décembre 2026 (18 diapositives) |
+| `docs/10_Rapport_integration.md` | **Rapport d'intégration** : branches, merge, conflits, contrôles, simulation |
+| `docs/images/` | Diagrammes de cas d'utilisation (auth, patient) et séquence globale |
 | `docs/pdf/` | PDF des livrables M1 (fiche, guide, dossier de réalisation, répartition et synthèse) |
 | `docs/00_Analyse_ecarts_guide_professeur.md` | Écart entre le ZIP reçu et le guide du professeur |
 | `docs/01_Cahier_des_charges.md` | Cahier des charges académique (BF, BNF, RG, architecture) |

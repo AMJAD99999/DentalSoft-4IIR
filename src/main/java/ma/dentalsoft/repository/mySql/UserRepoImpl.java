@@ -251,4 +251,23 @@ public class UserRepoImpl implements UserRepository {
             JdbcUtil.closeResource(delete);
         }
     }
+
+    @Override
+    public boolean updatePassword(Long id, String passwordHash) {
+        if (id == null || passwordHash == null || passwordHash.isBlank()) {
+            return false;
+        }
+        String sql = "UPDATE utilisateur SET password_hash = ? WHERE id_utilisateur = ?";
+        PreparedStatement statement = null;
+        try {
+            statement = JdbcUtil.prepareStatement(connection, sql, false, passwordHash, id);
+            int affected = statement.executeUpdate();
+            JdbcUtil.logAffectedRows("Changement du mot de passe", affected);
+            return affected > 0;
+        } catch (SQLException e) {
+            throw JdbcUtil.dataAccessException("Erreur pendant le changement du mot de passe", e);
+        } finally {
+            JdbcUtil.closeResource(statement);
+        }
+    }
 }

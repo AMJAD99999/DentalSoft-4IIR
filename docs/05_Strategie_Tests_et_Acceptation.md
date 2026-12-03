@@ -47,7 +47,8 @@ Vérification manuelle de secours avec le JDK d'IntelliJ (sans Maven) :
 & "C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.4\jbr\bin\java.exe" -cp "<deps>;out;out-test" org.junit.runner.JUnitCore ma.dentalsoft.AccountTableModelTest ma.dentalsoft.AppTest ma.dentalsoft.AuthServiceTest ma.dentalsoft.AuthorizationServiceTest ma.dentalsoft.PatientMemoryRepoTest ma.dentalsoft.PatientServiceTest ma.dentalsoft.SeedSqlTest ma.dentalsoft.UserServiceTest ma.dentalsoft.PasswordHasherTest
 ```
 
-Résultat obtenu le 19 novembre 2026 : **29 tests verts** (`BUILD SUCCESS`).
+Résultat obtenu le 19 novembre 2026 : **29 tests verts** (`BUILD SUCCESS`).  
+Au 3 décembre 2026, la suite compte **46 tests verts** après l'ajout des tests DTO/validation/connexion et changement de mot de passe.
 
 ---
 

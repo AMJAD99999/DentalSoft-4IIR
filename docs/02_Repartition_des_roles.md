@@ -68,7 +68,7 @@ Objectif démontrable de S1 : *un utilisateur autorisé se connecte, crée un pa
 
 | Ticket | Tâche | Responsable | Relecteur | Charge | Définition vérifiable | État réel au 19/11 |
 |---|---|---|---|---|---|---|
-| SB-01 | Initialiser Maven et l'environnement ⚠️ | Amjad | Omar | 4 h | `mvn test`, appli démarre | ✅ fait (wrapper 3.9.16 ; 29 tests au total) |
+| SB-01 | Initialiser Maven et l'environnement ⚠️ | Amjad | Omar | 4 h | `mvn test`, appli démarre | ✅ fait (wrapper 3.9.16 ; 46 tests au total au 03/12/2026) |
 | SB-02 | Compte utilisateur, login et session | Amjad | Sami | 6 h | connexion / refus prouvés | ✅ fait (commit `4dcac9d`) |
 | SB-03 | Créer script patient/dossier | Omar | Ali | 4 h | FK et UQ contrôlées | à faire |
 | SB-04 | Service création patient atomique | Omar | Amjad | 6 h | rollback testé | à faire |
@@ -130,11 +130,43 @@ Règle d'or : **l'intégrateur n'est jamais l'auteur unique de la PR qu'il fusio
 
 ---
 
-## 7. Tableau de contribution à tenir à jour
+## 7. Tableau de coordination consolidé au 03/12/2026
+
+**Méthode de calcul :** chaque module est découpé en tâches vérifiables. Chaque tâche reçoit un **poids** (la somme des poids d'un module vaut 100 %) et un **taux d'achèvement** réel. La contribution d'une tâche est `poids × taux`. L'avancement du module est la somme des contributions ; l'avancement global du groupe est la moyenne simple des six modules.
+
+### 7.1 Vue consolidée
+
+| Membre | Module | Sprint | Avancement réel | Objectif du sprint à venir | Travail restant / dépendances / risques |
+|---|---|---:|---:|---|---|
+| **Amjad Chraibi** | Architecture, authentification, rôles et comptes | S0–S1 | **97 %** | Clore M1 : guide JAR, capture MySQL, relecture M2 | 3 % (vues) · dépend du JDK et de PV-13 · risque : properties externe |
+| **Omar Mataoui** | Patients, dossier unique, recherche, archivage | S1–S2 | **25 %** | Porter le module Patient du professeur, transaction et vues | Cœur du module · dépend de M1 · risque : `Patient` simplifié vs complet |
+| **Yassine Taimi** | Agenda, rendez-vous, conflits de créneaux | S2 | **2 %** | Domaine agenda, DAO + index, service anti-conflit, écran | Tout le module · dépend de M2 · risque : double réservation |
+| **Sami Zinbi** | Consultations, actes, interventions, documents | S2–S3 | **2 %** | Domaine clinique, DAO, prix figés, vues | Tout le module · dépend de M2 et M3 · risque : tarif et droits |
+| **Ali Oakil** | Factures, paiements, caisse | S3 | **2 %** | Facture, paiements partiels, caisse, idempotence | Tout le module · dépend de M4 et PV-02 · risque : arrondis et double paiement |
+| **Meryem Yousfi** | Statistiques, charges, tableaux de bord, documentation | S3–S4 | **16 %** | Agrégats SQL, dashboard, consolidation des supports | Agrégats et dashboard · dépend de M2–M5 · risque : données absentes |
+
+**Avancement global : 24 %** — moyenne de (97 + 25 + 2 + 2 + 2 + 16) / 6. Les six modules ont le même poids dans le livrable final ; ce chiffre mesure donc l'état du groupe, pas la charge déjà investie.
+
+### 7.2 Détail des poids par membre
+
+Le détail complet (tâche, poids, taux, contribution) est maintenu dans chaque fiche de membre, section 10 :
+
+| Membre | Fiche détaillée | Poids total |
+|---|---|---:|
+| Amjad Chraibi | [`taches/M1_Amjad_Chraibi/M1_Amjad_Chraibi.md`](taches/M1_Amjad_Chraibi/M1_Amjad_Chraibi.md) | 100 % |
+| Omar Mataoui | [`taches/M2_Omar_Mataoui/M2_Omar_Mataoui.md`](taches/M2_Omar_Mataoui/M2_Omar_Mataoui.md) | 100 % |
+| Yassine Taimi | [`taches/M3_Yassine_Taimi/M3_Yassine_Taimi.md`](taches/M3_Yassine_Taimi/M3_Yassine_Taimi.md) | 100 % |
+| Sami Zinbi | [`taches/M4_Sami_Zinbi/M4_Sami_Zinbi.md`](taches/M4_Sami_Zinbi/M4_Sami_Zinbi.md) | 100 % |
+| Ali Oakil | [`taches/M5_Ali_Oakil/M5_Ali_Oakil.md`](taches/M5_Ali_Oakil/M5_Ali_Oakil.md) | 100 % |
+| Meryem Yousfi | [`taches/M6_Meryem_Yousfi/M6_Meryem_Yousfi.md`](taches/M6_Meryem_Yousfi/M6_Meryem_Yousfi.md) | 100 % |
+
+> Les tableaux ci-dessus sont la source du deck de coordination `docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf` (diapositives 3 à 12). Les chiffres sont datés du 3 décembre 2026 et doivent être réévalués à chaque revue.
+
+### 7.3 Tableau de contribution à tenir à jour
 
 | Membre | US / tâche | Résultat | Preuve (commit, scénario) | Relecteur | Difficulté résolue |
 |---|---|---|---|---|---|
-| Amjad | US-01 / T01–T04 | Conteneur Spring Boot + authentification + contrôle des droits centralisé + comptes (tables SQL, DAO dual mode, `UserService`) + écrans Swing (`LoginPanel`, `AccountPanel`, `ProfilPanel`) | `4dcac9d`, `25dc80d`, `2704028` + `.\mvnw.cmd -B test` : 29 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse ; aucun test de rôle dans la vue |
+| Amjad | US-01 / T01–T04 | Conteneur Spring Boot + authentification + contrôle des droits centralisé + comptes + DTO/contrôleur de connexion + changement de mot de passe + JAR configurable | `4dcac9d`, `25dc80d`, `2704028`, `e9eccd1` + `.\mvnw.cmd -B test` : 46 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse ; aucun test de rôle dans la vue |
 | Omar | T05–T07 | … | … | … | … |
 | Yassine | T08–T10, T20 | … | … | … | … |
 | Sami | T11–T13, T19, T21 | … | … | … | … |

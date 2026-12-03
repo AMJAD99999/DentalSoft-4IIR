@@ -138,7 +138,7 @@ La structure Maven est décrite dans `README.md` §4. Les packages suivent stric
 | Repository mémoire corrigé | `repository/memoryDataBase` | Réalisé |
 | Authentification fictive hachée | `AuthService`, `PasswordHasher`, `UserRepoImpl` | Réalisé |
 | Interface Swing et SwingWorker | `ui/view`, `ui/model`, `DentalSoftApplication` | Réalisé (socle) |
-| Tests sans base | `src/test` | 29 tests verts |
+| Tests sans base | `src/test` | 46 tests verts (au 03/12/2026) |
 | CI et revue GitHub | `.github/` | Réalisé |
 
 ### 4.3 Avancement par parcours

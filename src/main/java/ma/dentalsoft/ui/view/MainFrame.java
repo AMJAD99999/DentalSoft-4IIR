@@ -18,6 +18,7 @@ import ma.dentalsoft.domain.Session;
 import ma.dentalsoft.service.api.AuthService;
 import ma.dentalsoft.service.api.AuthorizationService;
 import ma.dentalsoft.service.api.UserService;
+import ma.dentalsoft.ui.controllers.api.LoginController;
 import ma.dentalsoft.ui.controllers.api.PatientController;
 import ma.dentalsoft.ui.model.PatientTableModel;
 
@@ -31,6 +32,7 @@ import ma.dentalsoft.ui.model.PatientTableModel;
 public class MainFrame extends JFrame {
 
     private final AuthService authService;
+    private final LoginController loginController;
     private final PatientController patientController;
     private final UserService userService;
     private final AuthorizationService authorization;
@@ -39,8 +41,10 @@ public class MainFrame extends JFrame {
     private final JTable table = new JTable(tableModel);
     private final JButton refreshButton = new JButton("Actualiser");
 
-    public MainFrame(AuthService authService, PatientController patientController,
-                     UserService userService, AuthorizationService authorization, Session session) {
+    public MainFrame(LoginController loginController, AuthService authService,
+                     PatientController patientController, UserService userService,
+                     AuthorizationService authorization, Session session) {
+        this.loginController = loginController;
         this.authService = authService;
         this.patientController = patientController;
         this.userService = userService;
@@ -64,7 +68,7 @@ public class MainFrame extends JFrame {
 
         JButton profilButton = new JButton("Mon profil");
         profilButton.addActionListener(event ->
-                openDialog("Mon profil", new ProfilPanel(userService, authorization)));
+                openDialog("Mon profil", new ProfilPanel(userService, authService, authorization)));
         header.add(profilButton);
 
         // Masquage d'affichage seulement : UserService reverifie les droits (RG-03).
@@ -77,10 +81,10 @@ public class MainFrame extends JFrame {
 
         JButton logoutButton = new JButton("Deconnexion");
         logoutButton.addActionListener(event -> {
-            authService.logout();
+            loginController.logout();
             dispose();
-            new LoginView(authService, patientController, userService, authorization)
-                    .setVisible(true);
+            new LoginView(loginController, authService, patientController,
+                    userService, authorization).setVisible(true);
         });
         header.add(logoutButton);
 

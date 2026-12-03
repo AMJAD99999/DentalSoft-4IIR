@@ -27,4 +27,7 @@ public interface UserRepository {
 
     /** Remplace l'ensemble des roles du compte. */
     boolean setRoles(Long id, Set<Role> roles);
+
+    /** Enregistre un nouveau hash de mot de passe (jamais le mot de passe en clair). */
+    boolean updatePassword(Long id, String passwordHash);
 }
