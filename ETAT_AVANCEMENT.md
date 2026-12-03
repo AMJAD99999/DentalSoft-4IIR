@@ -33,7 +33,7 @@ Le socle et le module **M1** sont livrés et démontrables. Les modules **M2 à 
 
 | # | Responsable | Périmètre | Avancement | État | Preuve |
 |---|---|---|---:|---|---|
-| M1 | **Amjad Chraibi** | Architecture Maven, connexion, rôles et comptes | **97 %** | ✅ **Livré** | commits `4dcac9d`, `25dc80d`, `2704028`, `e9eccd1` ; 46 tests |
+| M1 | **Amjad Chraibi** | Architecture Maven, connexion, rôles et comptes | **97 %** | ✅ **Livré** | commits `4dcac9d`, `25dc80d`, `2704028`, `e9eccd1`, `3137311` ; 46 tests |
 | M2 | Omar Mataoui | Patients, dossier unique, recherche, archivage | **25 %** | 🔜 Socle patient, module à compléter (S1–S2) | `Patient`, `PatientRepo`, tests socle |
 | M3 | Yassine Taimi | Agenda, rendez-vous, contrôle des conflits | **2 %** | ⏳ Planifié (S2) | domaine esquissé |
 | M4 | Sami Zinbi | Consultations, actes et interventions | **2 %** | ⏳ Planifié (S2–S3) | domaine esquissé |

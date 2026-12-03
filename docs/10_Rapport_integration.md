@@ -32,7 +32,7 @@
 
 | Module | Auteur | Branche | État au 03/12/2026 | Preuve |
 |---|---|---|---|---|
-| M1 — Architecture, connexion, rôles, comptes | Amjad Chraibi | `feature/M1-acces` | **Fusionné** dans `main` | PR #1, commit `e9eccd1` |
+| M1 — Architecture, connexion, rôles, comptes | Amjad Chraibi | `feature/M1-acces` | **Fusionné** dans `main` | PR #1, fusion `e9eccd1`, livrable au `3137311` |
 | M2 — Patients, dossier, recherche, archivage | Omar Mataoui | `feature/M2-patient-dossier` | Socle `Patient` simplifié présent ; module à compléter | `domain/Patient.java`, `PatientRepo` |
 | M3 — Agenda, rendez-vous, conflits | Yassine Taimi | à ouvrir | Planifié (S2) | — |
 | M4 — Consultations, actes, documents | Sami Zinbi | à ouvrir | Planifié (S2–S3) | — |

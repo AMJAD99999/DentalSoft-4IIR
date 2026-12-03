@@ -166,7 +166,7 @@ Le détail complet (tâche, poids, taux, contribution) est maintenu dans chaque 
 
 | Membre | US / tâche | Résultat | Preuve (commit, scénario) | Relecteur | Difficulté résolue |
 |---|---|---|---|---|---|
-| Amjad | US-01 / T01–T04 | Conteneur Spring Boot + authentification + contrôle des droits centralisé + comptes + DTO/contrôleur de connexion + changement de mot de passe + JAR configurable | `4dcac9d`, `25dc80d`, `2704028`, `e9eccd1` + `.\mvnw.cmd -B test` : 46 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse ; aucun test de rôle dans la vue |
+| Amjad | US-01 / T01–T04 | Conteneur Spring Boot + authentification + contrôle des droits centralisé + comptes + DTO/contrôleur de connexion + changement de mot de passe + JAR configurable | `4dcac9d`, `25dc80d`, `2704028`, `e9eccd1`, `3137311` + `.\mvnw.cmd -B test` : 46 tests verts + démarrage mode `memory` | Omar | RG-02 dupliquée dans les données fictives, déplacée dans le domaine ; login unique insensible à la casse ; aucun test de rôle dans la vue |
 | Omar | T05–T07 | … | … | … | … |
 | Yassine | T08–T10, T20 | … | … | … | … |
 | Sami | T11–T13, T19, T21 | … | … | … | … |
