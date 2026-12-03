@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>DentalSoft - Etat d'avancement - 3 decembre 2026</title>
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body { font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: #263238; }
+.slide {
+  width: 13.333in; height: 7.5in; box-sizing: border-box;
+  padding: 0.50in 0.62in 0.45in; position: relative; overflow: hidden;
+  break-after: page; page-break-after: always; background: #FFFFFF;
+}
+.slide:last-child { break-after: auto; page-break-after: auto; }
+.topbar { position: absolute; top: 0; left: 0; right: 0; height: 0.11in; background: linear-gradient(90deg, #673AB7, #03A9F4); }
+.kicker { color: #673AB7; font-size: 10.5pt; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+h1 { font-size: 29pt; color: #311B92; margin: 5px 0 20px; line-height: 1.08; }
+h2 { font-size: 15pt; color: #2E8B72; margin: 0 0 10px; }
+h3 { font-size: 12pt; color: #4527A0; margin: 0 0 6px; }
+p { margin: 0 0 10px; font-size: 13pt; line-height: 1.42; }
+ul { margin: 4px 0 10px; padding-left: 22px; }
+li { margin-bottom: 7px; font-size: 12.5pt; line-height: 1.32; }
+strong { color: #4527A0; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 10.5pt; background: #F3E5F5; color: #4A148C; padding: 1px 4px; border-radius: 2px; }
+.footer { position: absolute; left: 0.62in; right: 0.62in; bottom: 0.16in; border-top: 1px solid #ECEFF1; padding-top: 6px; display: flex; justify-content: space-between; color: #78909C; font-size: 8.5pt; }
+.cols { display: flex; gap: 0.32in; }
+.col { flex: 1; }
+.card { border: 1px solid #E1BEE7; border-left: 4px solid #673AB7; border-radius: 5px; padding: 12px 14px; background: #FDFBFF; }
+.card.blue { border-color: #B3E5FC; border-left-color: #03A9F4; background: #F7FCFF; }
+.card.green { border-color: #B7DFD1; border-left-color: #2E8B72; background: #F7FCFA; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+.kpi { border: 1px solid #E8EAF6; border-radius: 7px; padding: 16px; background: #FAFAFF; }
+.kpi .num { font-size: 25pt; font-weight: 700; color: #673AB7; line-height: 1.1; }
+.kpi .num.blue { color: #0288D1; } .kpi .num.green { color: #2E8B72; }
+.kpi .label { font-size: 11pt; color: #546E7A; margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 11pt; margin-top: 8px; }
+th { background: #673AB7; color: white; text-align: left; padding: 7px 9px; font-size: 10.5pt; }
+td { padding: 6px 9px; border-bottom: 1px solid #ECEFF1; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #FAF8FD; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 9.5pt; font-weight: 700; }
+.done { background: #E0F2E9; color: #1B6B50; }
+.plan { background: #E1F5FE; color: #0277BD; }
+.wait { background: #FFF3E0; color: #E65100; }
+.flow { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 6px; }
+.layer { width: 76%; border-radius: 6px; padding: 10px 14px; color: white; text-align: center; font-size: 12.5pt; }
+.l1 { background: #673AB7; } .l2 { background: #0288D1; } .l3 { background: #2E8B72; } .l4 { background: #546E7A; }
+.arrow { color: #90A4AE; font-size: 14pt; line-height: 0.8; }
+.side { font-size: 11pt; color: #455A64; background: #F5F5FA; border-left: 3px solid #03A9F4; padding: 8px 12px; margin-top: 10px; }
+pre { background: #263238; color: #ECEFF1; border-radius: 5px; padding: 11px 14px; font-size: 10.5pt; line-height: 1.5; margin: 6px 0 10px; }
+.cover { background: linear-gradient(135deg, #311B92 0%, #673AB7 55%, #03A9F4 100%); color: white; padding: 1.05in 0.85in; }
+.cover .kicker { color: #E1BEE7; }
+.cover h1 { color: white; font-size: 42pt; margin: 18px 0 8px; }
+.cover .sub { font-size: 19pt; color: #F3E5F5; margin-bottom: 34px; }
+.cover .meta { font-size: 12pt; color: #EDE7F6; line-height: 1.7; }
+.cover .rule { width: 1.3in; height: 4px; background: #03A9F4; margin: 18px 0; }
+.cover .footer { border-color: rgba(255,255,255,.35); color: #E1BEE7; }
+.quote { font-size: 19pt; color: #311B92; border-left: 5px solid #03A9F4; background: #F7FCFF; padding: 20px 24px; line-height: 1.45; margin: 14px 0 20px; }
+.note { font-size: 10.5pt; color: #607D8B; background: #F5F7FA; padding: 8px 12px; border-radius: 4px; margin-top: 8px; }
+</style></head><body>
+<section class="slide cover"><div class="topbar" style="background:rgba(255,255,255,.5)"></div>
+<div class="kicker">EMSI Rabat · Java avancée · Pr. Omar El Midaoui</div>
+<h1>DentalSoft V1.0</h1>
+<div class="sub">État d'avancement du projet — module M1 livré</div>
+<div class="rule"></div>
+<div class="meta">
+<b>Équipe 4IIR :</b> Amjad Chraibi · Omar Mataoui · Yassine Taimi<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Sami Zinbi · Ali Oakil · Meryem Yousfi<br><br>
+<b>Revue d'avancement :</b> 3 décembre 2026<br>
+<b>Dépôt :</b> github.com/AMJAD99999/DentalSoft-4IIR
+</div>
+<div class="footer" style="position:absolute;bottom:0.25in;left:0.85in;right:0.85in;"><span>Projet de gestion de cabinet dentaire — YOU SMILE</span><span>1 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Synthèse</div><h1>En bref : ce qui est déjà livré</h1>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="num">1 / 6</div><div class="label"><b>Module terminé</b><br>M1 : accès, rôles, comptes</div></div>
+  <div class="kpi"><div class="num green">29 / 29</div><div class="label"><b>Tests JUnit verts</b><br>exécutables sans MySQL</div></div>
+  <div class="kpi"><div class="num green">CI ✅</div><div class="label"><b>Java CI — DentalSoft</b><br>verte sur <code>main</code> et PR</div></div>
+  <div class="kpi"><div class="num blue">#1</div><div class="label"><b>Pull request fusionnée</b><br>module M1 dans <code>main</code></div></div>
+  <div class="kpi"><div class="num blue">PUBLIC</div><div class="label"><b>Dépôt GitHub</b><br>visible par tous</div></div>
+  <div class="kpi"><div class="num">Java 17</div><div class="label"><b>Stack respectée</b><br>Maven 3.9.16 · Swing · JDBC · MySQL 8</div></div>
+</div>
+<p class="note">Le socle et le module M1 sont démontrables. Les modules M2 à M6 démarrent sur cette base commune.</p>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>2 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Équipe</div><h1>Répartition officielle des rôles</h1>
+
+<table><thead><tr><th>#</th><th>Responsable</th><th>Périmètre de réalisation</th><th>Sprint</th><th>État</th></tr></thead><tbody>
+<tr><td>M1</td><td><b>Amjad Chraibi</b></td><td>Architecture, connexion, rôles, comptes</td><td>S0–S1</td><td><span class="badge done">Terminé</span></td></tr>
+<tr><td>M2</td><td>Omar Mataoui</td><td>Patients, dossier unique, recherche, archivage</td><td>S1</td><td><span class="badge wait">Socle présent</span></td></tr>
+<tr><td>M3</td><td>Yassine Taimi</td><td>Agenda, rendez-vous, conflits de créneaux</td><td>S2</td><td><span class="badge plan">Planifié</span></td></tr>
+<tr><td>M4</td><td>Sami Zinbi</td><td>Consultations, actes, interventions, documents</td><td>S2</td><td><span class="badge plan">Planifié</span></td></tr>
+<tr><td>M5</td><td>Ali Oakil</td><td>Factures, paiements, caisse</td><td>S3</td><td><span class="badge plan">Planifié</span></td></tr>
+<tr><td>M6</td><td>Meryem Yousfi</td><td>Statistiques, charges, tableaux de bord, docs</td><td>S3</td><td><span class="badge plan">Planifié</span></td></tr>
+</tbody></table>
+<p class="note">Principe du professeur : chaque membre livre un parcours complet <b>vue + service + DAO + preuve de test</b>, puis relit un autre module.</p>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>3 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Module M1 — livré</div><h1>Fonctionnalités et technique</h1>
+
+<div class="cols">
+<div class="col"><div class="card"><h2>Fonctionnel</h2><ul>
+<li><b>Connexion / déconnexion</b> avec message d'erreur générique (BNF-01)</li>
+<li><b>Session</b> et règle RG-02 : le médecin hérite des droits de la secrétaire</li>
+<li><b>Contrôle d'accès centralisé</b> : toute action protégée exige une session valide</li>
+<li><b>Gestion des comptes</b> : créer, activer/désactiver, attribuer des rôles</li>
+<li><b>Protection du dernier administrateur</b></li>
+<li>Écrans Swing : <code>LoginPanel</code>, <code>AccountPanel</code>, <code>ProfilPanel</code></li>
+</ul></div></div>
+<div class="col"><div class="card blue"><h2>Technique</h2><ul>
+<li><b>IoC</b> par réflexion + injection par constructeur</li>
+<li><b>DAO dual mode</b> : <code>memory</code> (démo/tests) et <code>mysql</code> (JDBC)</li>
+<li>Tables <code>utilisateur</code>, <code>role</code>, <code>utilisateur_role</code></li>
+<li>3 comptes fictifs hachés en <b>PBKDF2</b> avec sel</li>
+<li>Configuration externe ; fichier local ignoré par Git</li>
+<li>Aucun SQL dans la vue : SQL uniquement dans les DAO</li>
+</ul></div></div>
+</div>
+<div class="card green" style="margin-top:14px;"><b>Preuves :</b> commits <code>4dcac9d</code>, <code>25dc80d</code>, <code>2704028</code> · 29 tests verts · synthèse PDF en 17 pages</div>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>4 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Architecture</div><h1>3 couches logiques, 2 tiers physiques</h1>
+
+<div class="flow">
+<div class="layer l1">UI Swing — LoginPanel · AccountPanel · ProfilPanel · MainFrame</div>
+<div class="arrow">▼</div>
+<div class="layer l2">Service — AuthService · AuthorizationService · UserService</div>
+<div class="arrow">▼</div>
+<div class="layer l3">Repository — DAO memory / MySQL · SQL uniquement ici</div>
+<div class="arrow">▼</div>
+<div class="layer l4">MySQL 8 — utilisateur · role · utilisateur_role</div>
+</div>
+<div class="side"><b>Transversal :</b> <code>Session</code> calcule les droits une seule fois (RG-02) · <code>ApplicationContext</code> assemble les beans · <code>shared/</code> contient le hachage et les exceptions.</div>
+<div class="note">Deux tiers physiques : poste client (Swing) et serveur de base de données (MySQL). Aucun framework interdit (pas de Spring, ni Hibernate / ORM).</div>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>5 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Qualité</div><h1>29 tests verts, reproductibles sans base</h1>
+
+<div class="cols">
+<div class="col"><table><thead><tr><th>Classe de test</th><th>Tests</th></tr></thead><tbody>
+<tr><td>UserServiceTest</td><td>9</td></tr><tr><td>AuthServiceTest</td><td>5</td></tr>
+<tr><td>AuthorizationServiceTest</td><td>4</td></tr><tr><td>PatientMemoryRepoTest</td><td>3</td></tr>
+<tr><td>AppTest · PasswordHasherTest · PatientServiceTest</td><td>2 + 2 + 2</td></tr>
+<tr><td>AccountTableModelTest · SeedSqlTest</td><td>1 + 1</td></tr>
+<tr><td><b>Total</b></td><td><b>29</b></td></tr>
+</tbody></table></div>
+<div class="col"><div class="card blue"><h2>Automatisation & hygiène</h2><ul>
+<li><code>.\mvnw.cmd -B clean test</code> → <b>BUILD SUCCESS</b></li>
+<li>CI Maven à chaque push et chaque PR</li>
+<li>Mode <code>memory</code> : aucun serveur MySQL requis</li>
+<li>Données uniquement fictives</li>
+<li>Aucun mot de passe en clair (PBKDF2)</li>
+</ul></div></div>
+</div>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>6 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Règles de gestion</div><h1>Des règles vérifiables, pas seulement décrites</h1>
+
+<table><thead><tr><th>Règle</th><th>Exigence</th><th>Implémentation dans le code</th></tr></thead><tbody>
+<tr><td><b>RG-02</b></td><td>Le médecin hérite des droits de la secrétaire</td><td>Calcul unique dans <code>Session</code>, jamais dupliqué en base</td></tr>
+<tr><td><b>RG-03</b></td><td>Action protégée ⇒ session valide</td><td><code>AuthorizationService</code> centralisé, appelé par les services</td></tr>
+<tr><td><b>BNF-01</b></td><td>Ne pas révéler si le login existe</td><td>Message identique pour login inconnu et mauvais mot de passe</td></tr>
+<tr><td><b>BNF-02</b></td><td>Jamais de mot de passe en clair</td><td>PBKDF2WithHmacSHA256 + sel aléatoire</td></tr>
+</tbody></table>
+<p class="note">Chaque règle est couverte par au moins un test JUnit (rôles, session fermée, dernier administrateur, hachage).</p>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>7 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Planification</div><h1>Les sprints restants</h1>
+
+<table><thead><tr><th>Sprint</th><th>Objectif démontrable</th><th>Modules</th></tr></thead><tbody>
+<tr><td><b>S1</b></td><td>Patient + dossier créés dans une transaction, puis retrouvés après redémarrage</td><td>M2 — Omar</td></tr>
+<tr><td><b>S2</b></td><td>Agenda sans conflit de créneaux + consultations et actes</td><td>M3 — Yassine, M4 — Sami</td></tr>
+<tr><td><b>S3</b></td><td>Facturation / caisse + tableaux de bord</td><td>M5 — Ali, M6 — Meryem</td></tr>
+<tr><td><b>S4</b></td><td>Profil cabinet, tests croisés, README, vidéo, paquet final</td><td>Toute l'équipe</td></tr>
+</tbody></table>
+<div class="card green" style="margin-top:16px;"><b>Prochaine étape immédiate :</b> Omar ouvre sa branche <code>feature/M2-patient-dossier</code> et complète le socle Patient existant.</div>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>8 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Points à arbitrer</div><h1>Décisions en attente de l'encadrant</h1>
+
+<table><thead><tr><th>ID</th><th>Sujet</th><th>Position provisoire retenue</th></tr></thead><tbody>
+<tr><td><b>PV-02</b></td><td>Droits financiers du médecin (RG-02 vs cases N)</td><td>Non accordés avant décision écrite — concerne Ali (M5)</td></tr>
+<tr><td><b>Tech</b></td><td>JDK 25 (PDF V2.0) vs Java 17 (guide du professeur)</td><td>Java 17 maintenu, <code>pom.xml</code> inchangé</td></tr>
+<tr><td><b>Charte</b></td><td>Navy/Teal (PDF) vs violet/bleu (cahier)</td><td>Charte du cahier maintenue : <code>#673AB7</code> / <code>#03A9F4</code></td></tr>
+<tr><td><b>Message</b></td><td>« Connexion impossible » vs « Identifiant ou mot de passe incorrect. »</td><td>Message actuel maintenu : générique et unique</td></tr>
+</tbody></table>
+<p class="note">Ces points sont signalés dans <code>docs/08_Decisions_a_valider_PV.md</code> et dans l'état d'avancement publié sur GitHub.</p>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>9 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">GitHub & démonstration</div><h1>Un dépôt public, prêt pour les contributions</h1>
+
+<div class="cols">
+<div class="col"><div class="card"><h2>Accès et preuves</h2><ul>
+<li><b>Dépôt public :</b> github.com/AMJAD99999/DentalSoft-4IIR</li>
+<li>Branche par défaut <code>main</code> · PR #1 fusionnée</li>
+<li>État daté : <code>ETAT_AVANCEMENT.md</code></li>
+<li>Invitation <b>Write</b> envoyée à Omar ; 4 camarades à ajouter</li>
+</ul></div></div>
+<div class="col"><div class="card blue"><h2>Démarrer en 2 minutes</h2>
+<pre>git clone https://github.com/AMJAD99999/DentalSoft-4IIR.git
+cd DentalSoft-4IIR
+.\mvnw.cmd -B clean test</pre>
+<p style="font-size:11pt;">Comptes : <code>admin/admin123</code><br><code>secretaire/sec123</code> · <code>medecin/med123</code></p>
+</div></div>
+</div>
+<div class="note">Mode sans MySQL : copier <code>application-local.properties.example</code> vers <code>application-local.properties</code> avec <code>repository.mode=memory</code>.</div>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>10 / 11</span></div>
+</section>
+<section class="slide"><div class="topbar"></div>
+<div class="kicker">Conclusion</div><h1>Ce que je retiens de la revue</h1>
+
+<div class="quote">« Le socle et le module M1 sont livrés : connexion, session, contrôle des droits et gestion des comptes. 29 tests verts, CI au vert, dépôt public consultable. Les cinq autres modules démarrent sur cette base. »</div>
+<div class="cols">
+<div class="col"><div class="card green"><h2>Acquis</h2><ul>
+<li>Architecture conforme aux contraintes du professeur</li>
+<li>Règles RG-02, RG-03 et BNF couvertes par des tests</li>
+<li>Préuves traçables (commits, PDF, CI, GitHub)</li>
+</ul></div></div>
+<div class="col"><div class="card"><h2>Attendu</h2><ul>
+<li>Décision sur PV-02 avant d'attaquer la facturation</li>
+<li>Ajout des 5 collaborateurs GitHub</li>
+<li>Démarrage des modules M2 à M6</li>
+</ul></div></div>
+</div>
+<p style="text-align:center;font-size:17pt;color:#673AB7;margin-top:22px;"><b>Questions ?</b></p>
+
+<div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>11 / 11</span></div>
+</section>
+</body></html>
