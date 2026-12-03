@@ -52,9 +52,9 @@ Le socle et le module **M1** sont livrés et démontrables. Les modules **M2 à 
 | Code source | `src/main/java/ma/dentalsoft` (domaine, service, repository, ui, config) |
 | Tests | `.\mvnw.cmd -B clean test` → `Tests run: 29, Failures: 0, Errors: 0` |
 | Intégration continue | `Java CI — DentalSoft` : success |
-| Guide de compréhension | `docs/taches/M1_Amjad_Guide_de_comprehension.md` |
-| Fiche de rôle | `docs/taches/M1_Amjad_Chraibi.md` |
-| Dossier de réalisation | `docs/taches/M1_Amjad_Chraibi_Dossier_de_realisation.md` |
+| Guide de compréhension | `docs/pdf/08_M1_Amjad_Guide_de_comprehension.pdf` |
+| Fiche de rôle | `docs/pdf/01_M1_Amjad_Chraibi.pdf` |
+| Dossier de réalisation | `docs/pdf/07_M1_Amjad_Dossier_de_realisation.pdf` |
 
 ---
 

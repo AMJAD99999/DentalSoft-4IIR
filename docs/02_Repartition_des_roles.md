@@ -12,7 +12,7 @@
 
 | # | Membre | Module de réalisation proposé | Livrables vérifiables | Fiche détaillée |
 |---|---|---|---|---|
-| M1 | **Amjad CHRAIBI** | Architecture Maven, connexion, rôles et comptes | `LoginPanel`, `AuthService`, `UtilisateurDAO`, contrôle d'accès | [M1](taches/M1_Amjad_Chraibi.md) |
+| M1 | **Amjad CHRAIBI** | Architecture Maven, connexion, rôles et comptes | `LoginPanel`, `AuthService`, `UtilisateurDAO`, contrôle d'accès | [M1 (PDF)](pdf/01_M1_Amjad_Chraibi.pdf) |
 | M2 | **Omar MATAOUI** | Patients, dossier unique, recherche et archivage | `PatientPanel`, `PatientService`, `PatientDAO`, transaction | À produire par M2 |
 | M3 | **Yassine TAIMI** | Agenda, rendez-vous, contrôle des conflits | `AgendaPanel`, `RdvService`, `RdvDAO`, tests créneaux | À produire par M3 |
 | M4 | **Sami ZINBI** | Consultations, actes et interventions | `DossierPanel`, `ConsultationService`, `InterventionDAO` | À produire par M4 |
