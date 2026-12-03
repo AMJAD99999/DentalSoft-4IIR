@@ -48,6 +48,7 @@ Le socle et le module **M1** sont livrés et démontrables. Les modules **M2 à 
 - **Écrans Swing** : `LoginPanel`, `AccountPanel`, `ProfilPanel`, câblés dans `MainFrame`.
 - **Tables MySQL** `utilisateur`, `role`, `utilisateur_role` + 3 comptes fictifs hachés en **PBKDF2**.
 - **Deux modes de DAO** : `memory` (démo et tests sans MySQL) et `mysql` (JDBC réel).
+- **Conteneur Spring Boot** : `ApplicationContext` + `SpringConfiguration` instancient les services et injectent les dépendances par constructeur ; le SQL reste uniquement dans les DAO (voir PV-13).
 
 ### Preuves
 
@@ -59,6 +60,7 @@ Le socle et le module **M1** sont livrés et démontrables. Les modules **M2 à 
 | Guide de compréhension | `docs/pdf/08_M1_Amjad_Guide_de_comprehension.pdf` |
 | Fiche de rôle | `docs/pdf/01_M1_Amjad_Chraibi.pdf` |
 | Dossier de réalisation | `docs/pdf/07_M1_Amjad_Dossier_de_realisation.pdf` |
+| Dossiers de tâches par membre | `docs/taches/` (M1 à M6) et dépôt `DentalSoft-Taches` |
 
 ---
 

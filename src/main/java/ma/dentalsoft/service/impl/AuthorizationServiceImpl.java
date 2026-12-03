@@ -5,8 +5,10 @@ import ma.dentalsoft.domain.Role;
 import ma.dentalsoft.domain.Session;
 import ma.dentalsoft.service.api.AuthService;
 import ma.dentalsoft.service.api.AuthorizationService;
+import org.springframework.stereotype.Service;
 
 /** Implementation du controle des droits, appuyee sur la session d'authentification. */
+@Service
 public class AuthorizationServiceImpl implements AuthorizationService {
 
     private final AuthService authService;

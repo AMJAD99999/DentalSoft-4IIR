@@ -29,7 +29,7 @@ Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à
 |---|---|
 | Projet Maven Java 17, `groupId=ma.dentalsoft`, `artifactId=DentalSoft` | ✅ |
 | Séparation en couches `ui` / `service` / `repository` / `domain` / `config` / `shared` | ✅ |
-| Conteneur IoC avec Reflection et injection par constructeur | ✅ |
+| Conteneur Spring Boot (`ApplicationContext` + injection par constructeur) | ✅ |
 | Configuration externe (`application.properties` + surcharge locale ignorée par Git) | ✅ |
 | DAO JDBC MySQL avec `PreparedStatement` et `RowMapper` explicite | ✅ |
 | Mode `memory` permettant de démarrer et tester **sans MySQL** | ✅ |
@@ -40,6 +40,8 @@ Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à
 | GitHub : `CODEOWNERS`, modèles d'issues/PR, CI Maven | ✅ |
 | Modèle Patient complet (nom, prénom, date de naissance, etc.) | ❌ à faire en S1 — voir cahier des charges |
 | Agenda, consultations, facturation, caisse, tableau de bord | ❌ à faire en S2/S3 — voir backlog |
+
+> ⚠️ **Écart assumé — Spring Boot.** Le guide du professeur interdit les frameworks applicatifs. À la demande du responsable du projet, **Spring Boot 3.5.6** sert uniquement de **conteneur IoC** (pas de Spring MVC, pas de Spring Data, pas d'ORM) ; la persistance reste **JDBC/MySQL**, et le SQL reste dans les DAO. Cet écart est consigné en **PV-13** (`docs/08_Decisions_a_valider_PV.md`) et doit être validé par l'enseignant. Le code compile en **Java 17** (`--release 17`).
 
 ---
 
@@ -161,6 +163,8 @@ src/main/java/ma/dentalsoft
 | Fichier | Contenu |
 |---|---|
 | `ETAT_AVANCEMENT.md` | **État d'avancement daté** pour l'encadrant et l'équipe |
+| `docs/taches/` | **Un dossier de tâches par membre** (M1 à M6) : fiche `.md` + PDF |
+| `docs/presentation/` | Présentation PDF/HTML de la revue du 3 décembre 2026 |
 | `docs/pdf/` | PDF des livrables M1 (fiche, guide, dossier de réalisation, répartition et synthèse) |
 | `docs/00_Analyse_ecarts_guide_professeur.md` | Écart entre le ZIP reçu et le guide du professeur |
 | `docs/01_Cahier_des_charges.md` | Cahier des charges académique (BF, BNF, RG, architecture) |

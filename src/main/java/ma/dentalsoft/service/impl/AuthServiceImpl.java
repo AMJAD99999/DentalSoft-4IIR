@@ -5,8 +5,10 @@ import ma.dentalsoft.domain.Utilisateur;
 import ma.dentalsoft.repository.api.UserRepository;
 import ma.dentalsoft.service.api.AuthService;
 import ma.dentalsoft.shared.PasswordHasher;
+import org.springframework.stereotype.Service;
 
 /** Verification du compte et gestion de la session courante. */
+@Service
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;

@@ -4,8 +4,10 @@ import java.util.List;
 import ma.dentalsoft.domain.Patient;
 import ma.dentalsoft.repository.api.PatientRepo;
 import ma.dentalsoft.service.api.PatientService;
+import org.springframework.stereotype.Service;
 
 /** Couche service : applique la logique metier et delegue au repository. */
+@Service
 public class PatientServiceImpl implements PatientService {
 
     private final PatientRepo repo;

@@ -1,81 +1,38 @@
 package ma.dentalsoft.config;
 
-import java.lang.reflect.Constructor;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
 import java.util.Properties;
-import ma.dentalsoft.repository.api.PatientRepo;
-import ma.dentalsoft.repository.api.UserRepository;
-import ma.dentalsoft.service.api.AuthService;
-import ma.dentalsoft.service.api.AuthorizationService;
-import ma.dentalsoft.service.api.PatientService;
-import ma.dentalsoft.service.api.UserService;
-import ma.dentalsoft.ui.controllers.api.PatientController;
+import org.springframework.beans.BeansException;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.core.env.PropertiesPropertySource;
 
 /**
- * Conteneur IoC minimaliste de DentalSoft.
+ * Facade du contexte Spring Boot utilisee par l'application Swing.
  *
- * <p>Il lit la configuration, cree le repository Patient selon le mode choisi
- * ({@code mysql} ou {@code memory}), puis injecte les dependances par
- * constructeur : Repository -&gt; Service -&gt; Controller. Le socle
- * d'authentification utilise actuellement un repository memoire.</p>
+ * <p>Le conteneur Spring instancie les repositories, services et controleurs,
+ * puis injecte leurs dependances par constructeur. Cette classe conserve une
+ * API simple ({@link #getInstance()} et {@link #getBean(Class)}) pour ne pas
+ * coupler les vues Swing au conteneur.</p>
  */
 public final class ApplicationContext {
 
     private static volatile ApplicationContext instance;
 
-    private final Map<Class<?>, Object> beansByClass = new HashMap<>();
-    private Connection connection;
+    private final AnnotationConfigApplicationContext spring;
 
     private ApplicationContext() {
-        try {
-            Properties properties = AppConfig.load();
-            String mode = required(properties, "repository.mode").toLowerCase(Locale.ROOT);
-
-            PatientRepo patientRepo = createPatientRepository(properties, mode);
-            UserRepository userRepository = createUserRepository(properties, mode);
-
-            PatientService patientService = createBean(
-                    properties, "service.patientService", PatientService.class,
-                    PatientRepo.class, patientRepo);
-            PatientController patientController = createBean(
-                    properties, "controller.patientController", PatientController.class,
-                    PatientService.class, patientService);
-            AuthService authService = createBean(
-                    properties, "service.authService", AuthService.class,
-                    UserRepository.class, userRepository);
-            AuthorizationService authorizationService = createBean(
-                    properties, "service.authorizationService", AuthorizationService.class,
-                    AuthService.class, authService);
-            UserService userService = createBean(
-                    properties, "service.userService", UserService.class,
-                    new Class<?>[]{UserRepository.class, AuthorizationService.class},
-                    userRepository, authorizationService);
-
-            beansByClass.put(PatientRepo.class, patientRepo);
-            beansByClass.put(UserRepository.class, userRepository);
-            beansByClass.put(PatientService.class, patientService);
-            beansByClass.put(PatientController.class, patientController);
-            beansByClass.put(AuthService.class, authService);
-            beansByClass.put(AuthorizationService.class, authorizationService);
-            beansByClass.put(UserService.class, userService);
-
-            if (connection != null) {
-                beansByClass.put(Connection.class, connection);
-                Runtime.getRuntime().addShutdownHook(new Thread(this::closeConnection));
-            }
-
-            System.out.printf(
-                    "[OK] Contexte IoC initialise (mode=%s) : Repository, Service, Controller, Auth, Authorization, User.%n",
-                    mode);
-        } catch (Exception e) {
-            closeConnection();
-            throw new IllegalStateException(
-                    "Initialisation de DentalSoft echouee : " + rootMessage(e), e);
-        }
+        Properties properties = AppConfig.load();
+        spring = new AnnotationConfigApplicationContext();
+        // Rend repository.mode visible par les @ConditionalOnProperty avant le refresh.
+        spring.getEnvironment().getPropertySources()
+                .addFirst(new PropertiesPropertySource("dentalsoft", properties));
+        spring.register(SpringConfiguration.class);
+        spring.refresh();
+        String mode = properties.getProperty("repository.mode", "memory").trim();
+        System.out.printf(
+                "[OK] Contexte Spring initialise (mode=%s) : Repository, Service, Controller, Auth, Authorization, User.%n",
+                mode);
+        Runtime.getRuntime().addShutdownHook(
+                new Thread(this::close, "dentalsoft-spring-shutdown"));
     }
 
     public static ApplicationContext getInstance() {
@@ -89,99 +46,18 @@ public final class ApplicationContext {
         return instance;
     }
 
-    @SuppressWarnings("unchecked")
     public <T> T getBean(Class<T> beanClass) {
-        Object bean = beansByClass.get(beanClass);
-        if (bean == null) {
-            throw new IllegalArgumentException(
-                    "Aucun composant enregistre pour : " + beanClass.getName());
-        }
-        return (T) bean;
-    }
-
-    private PatientRepo createPatientRepository(Properties properties, String mode)
-            throws Exception {
-        return switch (mode) {
-            case "memory" -> {
-                String className = required(properties, "dao.patientDao.memory");
-                yield (PatientRepo) Class.forName(className)
-                        .getDeclaredConstructor()
-                        .newInstance();
-            }
-            case "mysql" -> {
-                connection = JdbcConnectionFactory.createConnection(properties);
-                yield createBean(properties, "dao.patientDao", PatientRepo.class,
-                        Connection.class, connection);
-            }
-            default -> throw new IllegalStateException(
-                    "Mode repository inconnu : " + mode + ". Valeurs acceptees : mysql, memory.");
-        };
-    }
-
-    private UserRepository createUserRepository(Properties properties, String mode)
-            throws Exception {
-        return switch (mode) {
-            case "memory" -> {
-                String className = required(properties, "dao.userDao.memory");
-                yield (UserRepository) Class.forName(className)
-                        .getDeclaredConstructor()
-                        .newInstance();
-            }
-            case "mysql" -> createBean(
-                    properties, "dao.userDao", UserRepository.class,
-                    Connection.class, connection);
-            default -> throw new IllegalStateException(
-                    "Mode repository inconnu : " + mode + ". Valeurs acceptees : mysql, memory.");
-        };
-    }
-
-    private static <T> T createBean(Properties properties,
-                                    String key,
-                                    Class<T> expectedType,
-                                    Class<?> constructorParameterType,
-                                    Object constructorParameter) throws Exception {
-        return createBean(properties, key, expectedType,
-                new Class<?>[]{constructorParameterType}, constructorParameter);
-    }
-
-    private static <T> T createBean(Properties properties,
-                                    String key,
-                                    Class<T> expectedType,
-                                    Class<?>[] constructorParameterTypes,
-                                    Object... constructorParameters) throws Exception {
-        String className = required(properties, key);
-        Constructor<?> constructor = Class.forName(className)
-                .getDeclaredConstructor(constructorParameterTypes);
-        return expectedType.cast(constructor.newInstance(constructorParameters));
-    }
-
-    private static String required(Properties properties, String key) {
-        String value = properties.getProperty(key);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Propriete absente : " + key);
-        }
-        return value.trim();
-    }
-
-    private static String rootMessage(Throwable error) {
-        Throwable current = error;
-        while (current.getCause() != null) {
-            current = current.getCause();
-        }
-        return current.getMessage() == null ? current.toString() : current.getMessage();
-    }
-
-    private void closeConnection() {
-        if (connection == null) {
-            return;
-        }
         try {
-            if (!connection.isClosed()) {
-                connection.close();
-                System.out.println("[INFO] Connexion MySQL fermee.");
-            }
-        } catch (SQLException e) {
-            System.err.println("[WARN] Fermeture MySQL : " + e.getMessage());
+            return spring.getBean(beanClass);
+        } catch (BeansException e) {
+            throw new IllegalArgumentException(
+                    "Aucun composant Spring enregistre pour : " + beanClass.getName(), e);
+        }
+    }
+
+    public void close() {
+        if (spring.isActive()) {
+            spring.close();
         }
     }
 }

@@ -4,6 +4,7 @@ import java.util.List;
 import ma.dentalsoft.domain.Patient;
 import ma.dentalsoft.service.api.PatientService;
 import ma.dentalsoft.ui.controllers.api.PatientController;
+import org.springframework.stereotype.Component;
 
 /**
  * Controleur de presentation pour le module Patient.
@@ -11,6 +12,7 @@ import ma.dentalsoft.ui.controllers.api.PatientController;
  * <p>Il ne contient ni SQL ni regle metier : il prepare seulement les donnees
  * pour la vue (Swing ou console).</p>
  */
+@Component
 public class PatientControllerImpl implements PatientController {
 
     private final PatientService service;

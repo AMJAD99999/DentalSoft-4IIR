@@ -111,7 +111,7 @@ pre { background: #263238; color: #ECEFF1; border-radius: 5px; padding: 11px 14p
 <li>Écrans Swing : <code>LoginPanel</code>, <code>AccountPanel</code>, <code>ProfilPanel</code></li>
 </ul></div></div>
 <div class="col"><div class="card blue"><h2>Technique</h2><ul>
-<li><b>IoC</b> par réflexion + injection par constructeur</li>
+<li><b>Conteneur Spring Boot</b> + injection par constructeur</li>
 <li><b>DAO dual mode</b> : <code>memory</code> (démo/tests) et <code>mysql</code> (JDBC)</li>
 <li>Tables <code>utilisateur</code>, <code>role</code>, <code>utilisateur_role</code></li>
 <li>3 comptes fictifs hachés en <b>PBKDF2</b> avec sel</li>
@@ -135,8 +135,8 @@ pre { background: #263238; color: #ECEFF1; border-radius: 5px; padding: 11px 14p
 <div class="arrow">▼</div>
 <div class="layer l4">MySQL 8 — utilisateur · role · utilisateur_role</div>
 </div>
-<div class="side"><b>Transversal :</b> <code>Session</code> calcule les droits une seule fois (RG-02) · <code>ApplicationContext</code> assemble les beans · <code>shared/</code> contient le hachage et les exceptions.</div>
-<div class="note">Deux tiers physiques : poste client (Swing) et serveur de base de données (MySQL). Aucun framework interdit (pas de Spring, ni Hibernate / ORM).</div>
+<div class="side"><b>Transversal :</b> <code>Session</code> calcule les droits une seule fois (RG-02) · <code>ApplicationContext</code> (Spring Boot) assemble les beans · <code>shared/</code> contient le hachage et les exceptions.</div>
+<div class="note">Deux tiers physiques : poste client (Swing) et serveur de base de données (MySQL). Persistance JDBC pure, sans ORM ; Spring Boot sert uniquement de conteneur IoC (écart assumé, PV-13).</div>
 
 <div class="footer"><span>DentalSoft V1.0 — Équipe 4IIR — EMSI Rabat — 03/12/2026</span><span>5 / 11</span></div>
 </section>
@@ -196,6 +196,7 @@ pre { background: #263238; color: #ECEFF1; border-radius: 5px; padding: 11px 14p
 <tr><td><b>Tech</b></td><td>JDK 25 (PDF V2.0) vs Java 17 (guide du professeur)</td><td>Java 17 maintenu, <code>pom.xml</code> inchangé</td></tr>
 <tr><td><b>Charte</b></td><td>Navy/Teal (PDF) vs violet/bleu (cahier)</td><td>Charte du cahier maintenue : <code>#673AB7</code> / <code>#03A9F4</code></td></tr>
 <tr><td><b>Message</b></td><td>« Connexion impossible » vs « Identifiant ou mot de passe incorrect. »</td><td>Message actuel maintenu : générique et unique</td></tr>
+<tr><td><b>PV-13</b></td><td>Spring interdit par le guide vs conteneur IoC Spring Boot</td><td>Spring Boot 3.5.6 limité au câblage ; persistance JDBC pure, sans ORM</td></tr>
 </tbody></table>
 <p class="note">Ces points sont signalés dans <code>docs/08_Decisions_a_valider_PV.md</code> et dans l'état d'avancement publié sur GitHub.</p>
 
@@ -210,6 +211,7 @@ pre { background: #263238; color: #ECEFF1; border-radius: 5px; padding: 11px 14p
 <li>Branche par défaut <code>main</code> · PR #1 fusionnée</li>
 <li>État daté : <code>ETAT_AVANCEMENT.md</code></li>
 <li>Invitation <b>Write</b> envoyée à Omar ; 4 camarades à ajouter</li>
+<li><b>Tâches :</b> <code>docs/taches/</code> (M1 à M6) + dépôt <code>DentalSoft-Taches</code></li>
 </ul></div></div>
 <div class="col"><div class="card blue"><h2>Démarrer en 2 minutes</h2>
 <pre>git clone https://github.com/AMJAD99999/DentalSoft-4IIR.git

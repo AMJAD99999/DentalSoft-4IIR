@@ -16,6 +16,7 @@ Ces points sont des **hypothèses pédagogiques**. Ils doivent être confirmés,
 | PV-10 |Pagination : taille de page retenue ? | 20 lignes par défaut, ordre par identifiant. | S4 | Changer la taille et requêtes `LIMIT` |
 | PV-11 | Le logo YOU SMILE doit-il être embarqué dans `resources/media` ? | Oui, si le fichier est fourni ; sinon conserver le texte seul. | S4 | Retirer l'élément graphique |
 | PV-12 | Vidéo de démonstration : durée et format attendus ? | 5–8 min, MP4, scénario `09_Scenario_demonstration.md`. | Clôture | Adapter le support |
+| PV-13 | Spring Boot peut-il servir de conteneur IoC alors que le guide interdit les frameworks applicatifs ? | Oui : Spring Boot 3.5.6 est limit? au c?blage des beans ; la persistance reste JDBC pure, sans ORM ni Spring Data. | Imm?diat | Retour au conteneur maison par r?flexion, conserv? dans l'historique Git |
 
 ---
 

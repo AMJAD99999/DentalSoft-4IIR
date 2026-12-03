@@ -10,12 +10,14 @@ import ma.dentalsoft.repository.api.UserRepository;
 import ma.dentalsoft.service.api.AuthorizationService;
 import ma.dentalsoft.service.api.UserService;
 import ma.dentalsoft.shared.PasswordHasher;
+import org.springframework.stereotype.Service;
 
 /**
  * Regles metier des comptes : unicite du login, activation, dernier administrateur
  * et attribution des roles. Les droits sont controlés par AuthorizationService,
  * jamais par la vue Swing.
  */
+@Service
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;

@@ -21,7 +21,7 @@ Le socle livré dans ce dossier corrige les écarts de **structure et de configu
 |---|---|
 | Java 17 + Maven + versions explicites dans `pom.xml` | Conforme BNF-06 et contraintes de réalisation |
 | Couches `domain`, `repository`, `service`, `ui`, `config`, `shared` | Bonne base pour l'architecture en trois couches |
-| `ApplicationContext` avec Reflection et injection par constructeur | Répond à l'esprit du point `config` du guide |
+| `ApplicationContext` Spring Boot (injection par constructeur) | Assure le point `config` du guide ; écart assumé à valider (PV-13) |
 | `JdbcConnectionFactory` et `application.properties` | Configuration JDBC externe (BNF-02) déjà présente |
 | `PreparedStatement` et `RowMappers` | SQL encapsulé dans le DAO, mapping explicite |
 | `RepositoryException` | Diagnostic séparé des détails JDBC |
