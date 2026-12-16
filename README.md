@@ -7,12 +7,12 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 
 ---
 
-## État d'avancement (3 décembre 2026)
+## État d'avancement (16 décembre 2026)
 
 | Indicateur | Valeur |
 |---|---|
-| Avancement global (moyenne des 6 modules) | **24 %** |
-| Modules terminés | **1 / 6** — M1 (accès, rôles et comptes) |
+| Avancement global (moyenne des 6 modules) | **25 %** (M1 clôturé à 100 %) |
+| Modules terminés | **1 / 6** — M1 clôturé (accès, rôles, comptes, JAR) |
 | Tests automatisés | **46 / 46 verts** |
 | Intégration continue | ✅ verte (`Java CI — DentalSoft`) |
 | Dépôt | https://github.com/AMJAD99999/DentalSoft-4IIR |
@@ -20,7 +20,7 @@ Projet de module **Java avancée** — EMSI Rabat — Pr. Omar El Midaoui.
 Le socle et le module **M1** sont livrés et démontrables ; les modules **M2 à M6** sont planifiés par sprint.
 
 👉 **Détail complet de l'avancement : [`ETAT_AVANCEMENT.md`](ETAT_AVANCEMENT.md)**  
-👉 **Présentation pour l'encadrant (PDF, 18 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf)**  
+👉 **Présentation pour l'encadrant (PDF, 18 diapositives) : [`docs/presentation/DentalSoft_Etat_Avancement_16_12_2026.pdf`](docs/presentation/DentalSoft_Etat_Avancement_16_12_2026.pdf)**  
 👉 **Rapport d'intégration : [`docs/10_Rapport_integration.md`](docs/10_Rapport_integration.md)**
 
 ---

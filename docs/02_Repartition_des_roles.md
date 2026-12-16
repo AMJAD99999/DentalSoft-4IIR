@@ -130,7 +130,7 @@ Règle d'or : **l'intégrateur n'est jamais l'auteur unique de la PR qu'il fusio
 
 ---
 
-## 7. Tableau de coordination consolidé au 03/12/2026
+## 7. Tableau de coordination consolidé au 16/12/2026
 
 **Méthode de calcul :** chaque module est découpé en tâches vérifiables. Chaque tâche reçoit un **poids** (la somme des poids d'un module vaut 100 %) et un **taux d'achèvement** réel. La contribution d'une tâche est `poids × taux`. L'avancement du module est la somme des contributions ; l'avancement global du groupe est la moyenne simple des six modules.
 
@@ -138,14 +138,14 @@ Règle d'or : **l'intégrateur n'est jamais l'auteur unique de la PR qu'il fusio
 
 | Membre | Module | Sprint | Avancement réel | Objectif du sprint à venir | Travail restant / dépendances / risques |
 |---|---|---:|---:|---|---|
-| **Amjad Chraibi** | Architecture, authentification, rôles et comptes | S0–S1 | **97 %** | Clore M1 : guide JAR, capture MySQL, relecture M2 | 3 % (vues) · dépend du JDK et de PV-13 · risque : properties externe |
-| **Omar Mataoui** | Patients, dossier unique, recherche, archivage | S1–S2 | **25 %** | Porter le module Patient du professeur, transaction et vues | Cœur du module · dépend de M1 · risque : `Patient` simplifié vs complet |
+| **Amjad Chraibi** | Architecture, authentification, rôles et comptes | S0–S1 | **100 %** | Support intégration M2, relecture PR, démo finale | Clôturé · dépendance : arbitrage PV-13/JDK · risque : properties externe mal placée |
+| **Omar Mataoui** | Patients, dossier unique, recherche, archivage | S1–S2 | **25 %** | Porter le module Patient du professeur, transaction et vues | Cœur du module · dépend de M1 (prêt) · risque : `Patient` simplifié vs complet |
 | **Yassine Taimi** | Agenda, rendez-vous, conflits de créneaux | S2 | **2 %** | Domaine agenda, DAO + index, service anti-conflit, écran | Tout le module · dépend de M2 · risque : double réservation |
 | **Sami Zinbi** | Consultations, actes, interventions, documents | S2–S3 | **2 %** | Domaine clinique, DAO, prix figés, vues | Tout le module · dépend de M2 et M3 · risque : tarif et droits |
 | **Ali Oakil** | Factures, paiements, caisse | S3 | **2 %** | Facture, paiements partiels, caisse, idempotence | Tout le module · dépend de M4 et PV-02 · risque : arrondis et double paiement |
 | **Meryem Yousfi** | Statistiques, charges, tableaux de bord, documentation | S3–S4 | **16 %** | Agrégats SQL, dashboard, consolidation des supports | Agrégats et dashboard · dépend de M2–M5 · risque : données absentes |
 
-**Avancement global : 24 %** — moyenne de (97 + 25 + 2 + 2 + 2 + 16) / 6. Les six modules ont le même poids dans le livrable final ; ce chiffre mesure donc l'état du groupe, pas la charge déjà investie.
+**Avancement global : 25 %** (24,5 % arrondi) — moyenne de (100 + 25 + 2 + 2 + 2 + 16) / 6. M1 est clôturé. Les six modules ont le même poids dans le livrable final ; ce chiffre mesure l'état du groupe, pas la charge déjà investie.
 
 ### 7.2 Détail des poids par membre
 
@@ -160,7 +160,7 @@ Le détail complet (tâche, poids, taux, contribution) est maintenu dans chaque 
 | Ali Oakil | [`taches/M5_Ali_Oakil/M5_Ali_Oakil.md`](taches/M5_Ali_Oakil/M5_Ali_Oakil.md) | 100 % |
 | Meryem Yousfi | [`taches/M6_Meryem_Yousfi/M6_Meryem_Yousfi.md`](taches/M6_Meryem_Yousfi/M6_Meryem_Yousfi.md) | 100 % |
 
-> Les tableaux ci-dessus sont la source du deck de coordination `docs/presentation/DentalSoft_Etat_Avancement_03_12_2026.pdf` (diapositives 3 à 12). Les chiffres sont datés du 3 décembre 2026 et doivent être réévalués à chaque revue.
+> Les tableaux ci-dessus sont la source du deck de coordination `docs/presentation/DentalSoft_Etat_Avancement_16_12_2026.pdf` (diapositives 3 à 12). Les chiffres sont datés du 16 décembre 2026 ; M1 a été clôturé, les autres modules restent en attente de livraison.
 
 ### 7.3 Tableau de contribution à tenir à jour
 
